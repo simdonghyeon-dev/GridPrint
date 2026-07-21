@@ -3,7 +3,6 @@ import type { ChangeEvent, DragEvent, PointerEvent } from 'react';
 
 type Orientation = 'portrait' | 'landscape';
 type NoticeType = 'error' | 'success';
-type AdBannerVariant = 'leaderboard' | 'rectangle';
 
 type PrintMetrics = {
   pageWidth: number;
@@ -297,10 +296,6 @@ function App() {
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-7xl px-8 pt-5">
-        <AdBanner label="상단 광고" slotId="top-leaderboard" variant="leaderboard" />
-      </div>
-
       <div className="mx-auto grid w-full max-w-7xl gap-6 px-8 py-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         <aside className="h-fit rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
           <div className="mb-5">
@@ -390,8 +385,6 @@ function App() {
 
               {notice && <NoticeBox type={notice.type} message={notice.message} />}
             </div>
-
-            <AdBanner label="설정 패널 광고" slotId="settings-rectangle" variant="rectangle" />
           </div>
         </aside>
 
@@ -433,36 +426,6 @@ function App() {
         </section>
       </div>
     </main>
-  );
-}
-
-function AdBanner({
-  label,
-  slotId,
-  variant,
-}: {
-  label: string;
-  slotId: string;
-  variant: AdBannerVariant;
-}) {
-  const isLeaderboard = variant === 'leaderboard';
-
-  return (
-    <div
-      id={slotId}
-      data-ad-slot={slotId}
-      className={`flex items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-center text-slate-400 ${
-        isLeaderboard ? 'min-h-[90px] w-full' : 'min-h-[250px] w-full'
-      }`}
-    >
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">AD</p>
-        <p className="mt-1 text-sm font-semibold text-slate-500">{label}</p>
-        <p className="mt-1 text-xs text-slate-400">
-          {isLeaderboard ? '728 x 90 권장' : '300 x 250 권장'}
-        </p>
-      </div>
-    </div>
   );
 }
 
