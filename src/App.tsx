@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
 import CompressTool from './CompressTool';
 import PrintTool from './PrintTool';
+import SignatureTool from './SignatureTool';
 
-type Tool = 'print' | 'compress';
+type Tool = 'print' | 'compress' | 'signature';
 type Selection = { file: File; url: string; id: number };
 
 function App() {
@@ -54,13 +55,14 @@ function App() {
           {([
             ['print', '분할 인쇄'],
             ['compress', '이미지 압축'],
+            ['signature', '서명 만들기'],
           ] as const).map(([value, label]) => (
             <button
               key={value}
               type="button"
               aria-current={tool === value ? 'page' : undefined}
               onClick={() => setTool(value)}
-              className={`flex-1 rounded-md px-4 py-3 text-left text-sm font-semibold transition md:flex-none ${
+              className={`flex-1 rounded-md px-2 py-3 text-center text-sm font-semibold transition md:flex-none md:px-4 md:text-left ${
                 tool === value ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
@@ -72,14 +74,20 @@ function App() {
 
       <main className="min-w-0 flex-1">
         <header className="border-b border-slate-200 bg-white px-4 py-5 sm:px-8">
-          <h1 className="text-2xl font-bold">{tool === 'print' ? '분할 인쇄' : '이미지 압축'}</h1>
+          <h1 className="text-2xl font-bold">
+            {tool === 'print' ? '분할 인쇄' : tool === 'compress' ? '이미지 압축' : '서명 만들기'}
+          </h1>
           <p className="mt-1 text-sm text-slate-500">
-            {tool === 'print' ? '큰 이미지를 A4 여러 장으로 나누어 인쇄하세요.' : '이미지의 화질과 포맷을 선택해 압축하세요.'}
+            {tool === 'print'
+              ? '큰 이미지를 A4 여러 장으로 나누어 인쇄하세요.'
+              : tool === 'compress'
+                ? '이미지의 화질과 포맷을 선택해 압축하세요.'
+                : '마우스나 터치로 서명을 그리고 투명 PNG로 저장하세요.'}
           </p>
         </header>
 
         <div className="mx-auto max-w-[1600px] space-y-5 p-4 sm:p-6">
-          <section aria-label="공통 이미지 선택" className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+          <section hidden={tool === 'signature'} aria-label="공통 이미지 선택" className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
             <label
               onDragEnter={(event) => { event.preventDefault(); setDragging(true); }}
               onDragLeave={() => setDragging(false)}
@@ -107,6 +115,9 @@ function App() {
           </div>
           <div hidden={tool !== 'compress'}>
             <CompressTool key={selection?.id ?? 0} file={selection?.file ?? null} imageUrl={selection?.url ?? null} />
+          </div>
+          <div hidden={tool !== 'signature'}>
+            <SignatureTool />
           </div>
         </div>
       </main>
