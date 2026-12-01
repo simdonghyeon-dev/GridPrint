@@ -123,6 +123,8 @@ function makeStamp(text: string, style: number) {
     context.stroke();
   }
 
+  context.translate(IMAGE_SIZE, 0);
+  context.scale(-1, 1);
   drawSealText(context, text, style !== 1);
   return canvas.toDataURL('image/png');
 }
@@ -365,7 +367,7 @@ function SignatureTool() {
             )}
           </div>
           <p className="mt-2 text-xs text-slate-500">
-            PNG는 샘플과 같은 200 × 200px 투명 캔버스로 저장됩니다. 도장은 이름 뒤에 ‘인’을 붙이며, 이름에 이미 포함된 경우 중복하지 않습니다.
+            PNG는 200 × 200px 투명 캔버스로 저장됩니다. 도장 글씨는 찍었을 때 바로 읽히도록 좌우 반전하며, 이름 뒤에 ‘인’을 붙입니다.
           </p>
         </>
       ) : (
