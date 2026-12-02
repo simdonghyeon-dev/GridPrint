@@ -66,14 +66,14 @@ function makeSignature(text: string, style: number) {
   return canvas.toDataURL('image/png');
 }
 
-function drawSealText(context: CanvasRenderingContext2D, text: string, columns: boolean) {
+function drawSealText(context: CanvasRenderingContext2D, text: string, twoRows: boolean) {
   context.fillStyle = SEAL_INK;
   context.strokeStyle = SEAL_INK;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.font = 'bold 34px serif';
 
-  if (!columns) {
+  if (!twoRows) {
     const characters = Array.from(text);
     const size = Math.min(34, 154 / Math.max(characters.length, 1));
     context.font = `bold ${size}px serif`;
@@ -88,20 +88,22 @@ function drawSealText(context: CanvasRenderingContext2D, text: string, columns: 
   }
 
   const characters = Array.from(text);
-  const rows = Math.ceil(characters.length / 2);
-  const fontSize = Math.min(38, 148 / rows);
-  const spacing = Math.min(43, fontSize * 1.12);
-  const columnsText = [characters.slice(0, rows), characters.slice(rows)];
-  const columnX = columnsText[1].length ? [121, 79] : [IMAGE_SIZE / 2];
+  const columns = Math.ceil(characters.length / 2);
+  const maxWidth = columns > 2 ? 148 : 82;
+  const fontSize = Math.min(38, maxWidth / columns);
+  const spacingX = columns > 1
+    ? Math.min(fontSize * 1.2, (maxWidth - fontSize) / (columns - 1))
+    : 0;
+  const spacingY = Math.min(48, fontSize * 1.25);
+  const rows = [characters.slice(0, columns), characters.slice(columns)];
   context.font = `bold ${fontSize}px serif`;
-  columnsText.forEach((column, columnIndex) => {
-    const x = columnX[columnIndex];
-    if (x === undefined) return;
-    const startY = IMAGE_SIZE / 2 - ((column.length - 1) * spacing) / 2;
-    column.forEach((character, index) => {
-      const y = startY + index * spacing;
-      context.strokeText(character, x, y, 44);
-      context.fillText(character, x, y, 44);
+  rows.forEach((row, rowIndex) => {
+    const y = IMAGE_SIZE / 2 + (rowIndex === 0 ? -spacingY / 2 : spacingY / 2);
+    const startX = IMAGE_SIZE / 2 - ((row.length - 1) * spacingX) / 2;
+    row.forEach((character, index) => {
+      const x = startX + index * spacingX;
+      context.strokeText(character, x, y, fontSize);
+      context.fillText(character, x, y, fontSize);
     });
   });
 }
@@ -365,7 +367,7 @@ function SignatureTool() {
             )}
           </div>
           <p className="mt-2 text-xs text-slate-500">
-            PNG는 200 × 200px 투명 캔버스로 저장됩니다. 도장 글씨는 찍힌 결과처럼 읽히는 방향으로 표시하며, 이름 뒤에 ‘인’을 붙입니다.
+            PNG는 200 × 200px 투명 캔버스로 저장됩니다. 도장 글씨는 ‘심동 / 현인’처럼 두 줄로 배치하며, 이름 뒤에 ‘인’을 붙입니다.
           </p>
         </>
       ) : (
