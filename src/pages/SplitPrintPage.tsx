@@ -54,10 +54,10 @@ export default function SplitPrintPage({ selection, error, onSelectFile }: Split
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-950 dark:text-slate-50">
-            외부 서버 업로드 없는 100% 브라우저 로컬 보안 아키텍처
+            원본 이미지를 외부 변환 서버에 업로드하지 않는 브라우저 처리
           </h2>
           <p className="text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
-            사내 조직도, 미공개 신제품 행사 시안, 설계 도면, 학급 원아 사진이 담긴 포스터를 외부 무료 PDF 변환 서버에 업로드하는 것은 기업 보안 규정 위반이나 개인정보 유출 위험으로 이어질 수 있습니다. 본 도구는 사용자가 선택한 원본 이미지를 원격 서버로 전송하지 않고, 현재 실행 중인 웹 브라우저 내부의 HTML5 Canvas API와 로컬 PDF 렌더링 엔진(jsPDF)만을 이용해 모든 분할 연산을 기기 메모리 안에서 즉시 처리합니다. 페이지가 한 번 열린 뒤에는 인터넷 연결이 끊긴 오프라인 상태에서도 정상적으로 분할 PDF가 생성될 만큼 완전한 로컬 보안을 보장합니다.
+            사내 조직도, 미공개 신제품 행사 시안, 설계 도면, 학급 원아 사진이 담긴 포스터는 외부 무료 PDF 변환 서버에 업로드하기 전에 보안 규정을 확인해야 합니다. 본 도구는 사용자가 선택한 원본 이미지를 외부 변환 서버에 업로드하지 않고, 현재 실행 중인 웹 브라우저의 HTML5 Canvas와 jsPDF를 이용해 분할 PDF를 생성합니다. 브라우저가 필요한 파일과 스크립트를 정상적으로 불러온 뒤에도 실제 환경에 따라 동작이 달라질 수 있으므로 중요한 문서는 결과를 확인한 후 사용해 주세요.
           </p>
         </section>
 

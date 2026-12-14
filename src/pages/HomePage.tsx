@@ -39,13 +39,13 @@ export default function HomePage() {
     <div className="space-y-10">
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
         <p className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800 dark:border-blue-800 dark:bg-blue-950/70 dark:text-blue-300">
-          100% 브라우저 로컬 처리 · 무설치 무료 웹툴
+          브라우저에서 처리하는 무설치 무료 웹툴
         </p>
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-slate-50">
           서버 업로드 없이 브라우저에서 바로 쓰는 문서·인쇄·이미지 도구함
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base dark:text-slate-300">
-          {SITE_CONFIG.name}는 직장인·자영업자·학생이 자주 겪는 A4 대형 포스터 분할 인쇄, 첨부파일 이미지 용량 초과 해결, 한글·엑셀·워드용 투명 전자도장 생성을 한곳에서 해결하는 실무 웹 유틸리티 포털입니다. 모든 파일은 외부 서버로 전송되지 않고 내 기기 안에서만 안전하게 처리됩니다.
+          {SITE_CONFIG.name}는 직장인·자영업자·학생이 자주 겪는 A4 대형 포스터 분할 인쇄, 첨부파일 이미지 용량 초과 해결, 한글·엑셀·워드용 투명 전자도장 생성을 돕는 실무 웹 유틸리티 포털입니다. 선택한 파일의 변환 작업은 사용자의 브라우저에서 처리되며, 이미지 파일 자체를 외부 서버에 업로드하지 않습니다.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -126,9 +126,9 @@ export default function HomePage() {
         </h2>
         <div className="mt-5 grid gap-6 md:grid-cols-3">
           <div className="rounded-lg border border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">1. 외부 서버 전송 Zero</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">1. 이미지 파일은 브라우저에서 처리</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              HTML5 Canvas API와 브라우저 내장 PDF 엔진을 사용하여 증명사진, 사내 공고문, 서명·직인 이미지가 네트워크 밖으로 나가지 않습니다.
+              HTML5 Canvas API와 브라우저용 PDF 생성 기능을 사용하여 선택한 증명사진, 공고문, 서명·직인 이미지 파일을 외부 변환 서버에 업로드하지 않고 처리합니다.
             </p>
           </div>
           <div className="rounded-lg border border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
@@ -138,9 +138,9 @@ export default function HomePage() {
             </p>
           </div>
           <div className="rounded-lg border border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">3. 모바일·태블릿·PC 완벽 호환</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">3. 모바일·태블릿·PC에서 사용</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              데스크톱 마우스 드래그는 물론 스마트폰·아이패드 터치 입력을 모두 지원하여 언제 어디서나 서명 생성과 이미지 변환이 가능합니다.
+              데스크톱 마우스 드래그와 모바일 터치 입력을 지원합니다. 브라우저와 기기에 따라 일부 동작이나 표시가 달라질 수 있습니다.
             </p>
           </div>
         </div>

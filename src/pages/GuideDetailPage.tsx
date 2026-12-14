@@ -104,7 +104,7 @@ export default function GuideDetailPage({ slug }: { slug: string }) {
         <div className="mt-10 rounded-xl border border-blue-200 bg-blue-50/70 p-6 dark:border-blue-800 dark:bg-blue-950/40">
           <h2 className="text-base font-bold text-slate-950 dark:text-slate-100">이 가이드의 무료 웹툴 바로 사용하기</h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            별도 프로그램 설치나 회원가입 없이 브라우저 안에서 서버 전송 없이 안전하게 바로 실행됩니다.
+            별도 프로그램 설치나 회원가입 없이 브라우저에서 실행됩니다. 선택한 이미지 파일은 외부 변환 서버에 업로드하지 않습니다.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link

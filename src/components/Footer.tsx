@@ -22,10 +22,10 @@ export default function Footer() {
               {SITE_CONFIG.name}
             </Link>
             <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">
-              {SITE_CONFIG.tagline}. 본 사이트의 모든 이미지 분할·압축·전자서명 작업은 사용자 브라우저 내부(Client-side Canvas/Web API)에서만 실행되며 외부 서버로 전송되거나 저장되지 않습니다.
+              {SITE_CONFIG.tagline}. 선택한 이미지 파일의 분할·압축·전자서명 작업은 사용자 브라우저에서 처리되며, 이미지 파일 자체를 외부 변환 서버에 업로드하지 않습니다. 방문 통계 등 사이트 운영에 필요한 별도 기술은 개인정보처리방침에 안내합니다.
             </p>
             <p className="inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:border-emerald-800/80 dark:bg-emerald-950/60 dark:text-emerald-300">
-              서버 전송 Zero · 무설치 무료 웹 유틸리티
+              이미지 파일 업로드 없음 · 무설치 무료 웹 유틸리티
             </p>
           </div>
 

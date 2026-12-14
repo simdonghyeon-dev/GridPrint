@@ -70,7 +70,7 @@ export default function ImageDropzone({ selection, error, onSelectFile }: ImageD
         </p>
       )}
       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-        모든 이미지는 외부 서버로 전송되지 않고 현재 브라우저 내부에서만 안전하게 처리됩니다. 압축 결과는 분할 인쇄에 자동 적용되지 않습니다.
+        선택한 이미지 파일은 외부 변환 서버에 업로드하지 않고 현재 브라우저에서 처리합니다. 압축 결과는 분할 인쇄에 자동 적용되지 않습니다.
       </p>
     </section>
   );

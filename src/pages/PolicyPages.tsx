@@ -46,10 +46,10 @@ export function PrivacyPage() {
 
           <section className="space-y-2 rounded-lg border border-blue-200 bg-blue-50/60 p-5 dark:border-blue-800 dark:bg-blue-950/40">
             <h2 className="text-lg font-bold text-slate-950 dark:text-slate-50">
-              2. 이미지 및 서명 데이터의 100% 브라우저 로컬 처리(Client-Side Processing)
+              2. 이미지 및 서명 데이터의 브라우저 처리(Client-Side Processing)
             </h2>
             <p>
-              본 사이트에서 제공하는 <strong>A4 분할 인쇄 도우미</strong>, <strong>로컬 이미지 압축·변환기</strong>, <strong>투명 전자서명·도장 생성기</strong>의 모든 파일 읽기·이미지 렌더링·PDF 변환·PNG 생성 작업은 이용자 기기의 웹 브라우저 내부(Client-side HTML5 Canvas API, Blob URL 및 로컬 JavaScript 엔진)에서만 실행됩니다.
+              본 사이트에서 제공하는 <strong>A4 분할 인쇄 도우미</strong>, <strong>로컬 이미지 압축·변환기</strong>, <strong>투명 전자서명·도장 생성기</strong>의 파일 읽기·이미지 렌더링·PDF 변환·PNG 생성 작업은 이용자 기기의 웹 브라우저(Client-side HTML5 Canvas API, Blob URL 및 JavaScript 엔진)에서 실행되며, 선택한 이미지 파일을 외부 변환 서버에 업로드하지 않습니다.
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-6 text-slate-700 dark:text-slate-300">
               <li>이용자가 선택하거나 끌어다 놓은 원본 이미지 파일은 외부 원격 서버로 업로드·전송·저장되지 않습니다.</li>

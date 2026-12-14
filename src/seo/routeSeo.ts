@@ -135,7 +135,7 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
               '가로·세로 최대 20×20 A4 다중 페이지 분할 PDF 생성',
               '프린터 비인쇄 영역 보완용 여백(0~15mm) 및 겹침 영역(0~15mm) 지정',
               '미리보기 파란 분할선 드래그 비균등 위치 조정',
-              '외부 서버 업로드 없는 100% 브라우저 로컬 처리',
+              '선택한 이미지를 외부 변환 서버에 업로드하지 않는 브라우저 처리',
             ],
           }),
           buildFaqSchema(SPLIT_PRINT_FAQS),
@@ -163,7 +163,7 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
               '0.1~1.0 단계별 이미지 압축 화질 설정',
               'JPEG, PNG, WebP 포맷 상호 변환 및 투명 배경 흰색 자동 보정',
               '압축 전후 파일 용량 및 감소율(%) 실시간 비교',
-              '서버 전송 Zero 클라이언트 Canvas 로컬 인코딩',
+              '클라이언트 Canvas 기반 브라우저 인코딩',
             ],
           }),
           buildFaqSchema(IMAGE_COMPRESS_FAQS),
@@ -191,7 +191,7 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
               '이름 기반 서명 스타일 4종 및 인감·막도장 스타일 4종 자동 생성',
               '마우스 및 모바일·태블릿 터치펜 직접 서명 그리기',
               '한글(HWP)·엑셀·워드에 바로 얹는 200×200px 알파 투명 PNG 저장',
-              '이름·서명 데이터 서버 미전송 100% 브라우저 내부 생성',
+              '이름·서명 데이터를 외부 변환 서버에 업로드하지 않는 브라우저 생성',
             ],
           }),
           buildFaqSchema(SIGNATURE_MAKER_FAQS),
@@ -255,7 +255,7 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
 
     case '/about': {
       const title = `서비스 소개 | ${SITE_CONFIG.name}`;
-      const description = `${SITE_CONFIG.name}는 외부 서버 전송 없는 100% 클라이언트 로컬 기술을 바탕으로 A4 분할 인쇄, 이미지 용량 압축, 투명 전자서명·도장 도구를 무료로 제공하는 웹 유틸리티 허브입니다.`;
+      const description = `${SITE_CONFIG.name}는 선택한 이미지 파일을 외부 변환 서버에 업로드하지 않고 브라우저에서 처리하는 A4 분할 인쇄, 이미지 용량 압축, 투명 전자서명·도장 도구를 제공하는 웹 유틸리티 허브입니다.`;
       return {
         title,
         description,

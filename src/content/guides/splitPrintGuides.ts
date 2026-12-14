@@ -146,7 +146,7 @@ export const SPLIT_PRINT_GUIDES: GuideArticle[] = [
     slug: 'pdf-print-actual-size-vs-fit-page',
     title: '크롬·엣지·아크로뱃 PDF 인쇄 시 배율이 틀어지는 이유와 실제 크기(100%) 설정법',
     summary:
-      '분할 인쇄 PDF를 완벽하게 만들어 놓고도 프린터 출력 단계의 자동 축소(용지에 맞춤) 옵션 때문에 옆 페이지와 그림 크기가 안 맞는 현상을 100% 방지하는 설정 가이드입니다.',
+      '분할 인쇄 PDF를 만든 뒤 프린터 출력 단계의 자동 축소(용지에 맞춤) 옵션 때문에 옆 페이지와 그림 크기가 달라지는 문제를 줄이는 설정 가이드입니다.',
     category: '분할 인쇄',
     publishedAt: '2026-12-14',
     updatedAt: '2026-12-14',

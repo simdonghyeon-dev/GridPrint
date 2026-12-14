@@ -48,7 +48,7 @@ export default function ImageCompressPage({ selection, error, onSelectFile }: Im
             최신 스마트폰 카메라와 고해상도 스캐너, 온라인 디자인 툴(미리캔버스, 캔바, 피그마 등)에서 저장한 이미지 파일은 한 장당 용량이 3MB~15MB에 달하는 경우가 흔합니다. 그러나 기업 채용 사이트의 증명사진 업로드 창, 정부24·홈택스 같은 전자민원 첨부 시스템, 사내 그룹웨어 게시판은 여전히 100KB~1MB 수준의 엄격한 파일 크기 제한을 두고 있어 업로드 오류가 빈번하게 발생합니다.
           </p>
           <p className="text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
-            NeatKitHub 로컬 이미지 압축기는 이미지의 가로·세로 픽셀 해상도(naturalWidth × naturalHeight)를 억지로 축소해 글자를 뭉개는 방식이 아니라, 원본 해상도는 100% 그대로 유지한 상태에서 브라우저의 HTML5 Canvas 인코더(`canvas.toBlob`)를 이용해 색상 양자화 계수(Quality 0.1~1.0)와 컨테이너 포맷(JPEG, PNG, WebP)을 재설계합니다. 특히 투명 배경이 포함된 PNG 이미지를 JPEG로 변환할 때 배경이 검게 깨지지 않도록 순백색(#FFFFFF) 레이어를 자동 합성한 뒤 인코딩하는 실무 보정 로직이 내장되어 있습니다.
+            NeatKitHub 로컬 이미지 압축기는 이미지의 가로·세로 픽셀 해상도(naturalWidth × naturalHeight)를 기본적으로 유지한 상태에서 브라우저의 HTML5 Canvas 인코더(`canvas.toBlob`)를 이용해 화질(Quality 0.1~1.0)과 출력 포맷(JPEG, PNG, WebP)을 조절합니다. 특히 투명 배경이 포함된 PNG 이미지를 JPEG로 변환할 때 순백색(#FFFFFF) 배경을 합성하는 방식으로 인코딩합니다.
           </p>
         </section>
 
@@ -57,7 +57,7 @@ export default function ImageCompressPage({ selection, error, onSelectFile }: Im
             증명사진·신분증·계약서 사본도 안심할 수 있는 서버 미전송(Zero-Upload) 처리
           </h2>
           <p className="text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
-            입사지원서에 넣을 정면 증명사진, 연말정산·민원 신청용 가족관계증명서, 사업자등록증, 통장·신분증 스캔본은 절대 외부 불특정 클라우드 서버에 남아서는 안 되는 민감 개인정보입니다. 일반적인 무료 온라인 이미지 압축 사이트는 파일을 원격 서버로 업로드해 처리한 뒤 다시 내려받는 구조를 취하지만, 본 도구는 파일 읽기부터 재인코딩·용량 비교·다운로드까지 전 과정을 사용자의 웹 브라우저 메모리 내부에서만 수행합니다. 네트워크 밖으로 단 한 바이트의 이미지 데이터도 전송되지 않으므로 사내 보안 환경에서도 안심하고 사용할 수 있습니다.
+            입사지원서에 넣을 정면 증명사진, 연말정산·민원 신청용 가족관계증명서, 사업자등록증, 통장·신분증 스캔본은 민감한 개인정보가 포함될 수 있습니다. 일반적인 무료 온라인 이미지 압축 사이트는 파일을 원격 서버로 업로드해 처리할 수 있지만, 본 도구는 선택한 이미지 파일을 외부 변환 서버에 업로드하지 않고 브라우저에서 읽기·재인코딩·용량 비교·다운로드를 처리하도록 구성했습니다. 제출 전에는 압축 결과의 품질과 이용 중인 기기의 보안 상태를 확인해 주세요.
           </p>
         </section>
 
@@ -73,7 +73,7 @@ export default function ImageCompressPage({ selection, error, onSelectFile }: Im
               <strong>출력 포맷 지정:</strong> 채용 사이트·관공서 제출용이라면 호환성이 가장 높은 <strong>JPEG</strong>를, 웹사이트·블로그 로딩 속도 개선이나 투명 배경 유지 압축이 목적이라면 <strong>WebP</strong>를 선택합니다.
             </li>
             <li>
-              <strong>화질(Quality) 슬라이더 조절:</strong> 기본값인 <strong>0.8</strong>은 육안상 화질 저하 없이 용량을 60~80% 줄여 주는 황금 구간입니다. 100KB 이하의 초저용량이 필요할 때만 0.6~0.7로 낮추어 테스트합니다.
+              <strong>화질(Quality) 슬라이더 조절:</strong> 기본값인 <strong>0.8</strong>을 기준으로 결과 파일의 용량과 선명도를 확인합니다. 원본 이미지의 내용과 포맷에 따라 결과가 달라질 수 있으므로 100KB 이하가 필요하면 0.6~0.7 등으로 조정해 직접 확인합니다.
             </li>
             <li>
               <strong>전후 용량 비교 및 다운로드:</strong> &ldquo;압축 시작&rdquo; 버튼을 눌러 원본 용량 대비 결과 용량과 감소율(%)을 실시간으로 확인한 뒤 원하는 파일명 옵션(원본 파일명 유지 또는 `-compressed` 추가)으로 즉시 저장합니다.

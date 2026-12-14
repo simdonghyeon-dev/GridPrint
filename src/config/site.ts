@@ -3,7 +3,7 @@ const env = (import.meta as unknown as { env?: Record<string, string | undefined
 export const SITE_CONFIG = {
   name: 'NeatKitHub',
   koName: '니트킷허브',
-  tagline: '서버 업로드 없는 100% 브라우저 로컬 실무·생활 웹툴 허브',
+  tagline: '선택한 파일을 브라우저에서 처리하는 실무·생활 웹툴 허브',
   siteUrl: (env.VITE_SITE_URL || 'https://neatkithub.com').replace(/\/+$/, ''),
   adsenseClient: 'ca-pub-6886852537595745',
   adsensePublisherId: 'pub-6886852537595745',
