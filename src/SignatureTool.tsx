@@ -143,6 +143,7 @@ function SignatureTool() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (mode !== 'draw') return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -169,7 +170,7 @@ function SignatureTool() {
       observer.disconnect();
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [mode]);
 
   const getPoint = (event: PointerEvent<HTMLCanvasElement>): Point => {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -191,6 +192,15 @@ function SignatureTool() {
     canvas.setPointerCapture(event.pointerId);
     activePointerRef.current = event.pointerId;
     const bounds = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    const targetWidth = Math.round(bounds.width * ratio);
+    const targetHeight = Math.round(bounds.height * ratio);
+    if (bounds.width && bounds.height && (canvas.width !== targetWidth || canvas.height !== targetHeight)) {
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      strokesRef.current.forEach((existing) => drawStroke(context, existing, bounds.width, bounds.height));
+    }
     const stroke = { points: [getPoint(event)], color, width: penWidth / bounds.width };
     strokesRef.current.push(stroke);
     drawStroke(context, stroke, bounds.width, bounds.height);
@@ -299,11 +309,11 @@ function SignatureTool() {
   };
 
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-bold">전자서명/도장 만들기</h2>
-      <p className="mt-1 text-sm text-slate-500">이름으로 이미지를 만들거나 직접 서명을 그릴 수 있습니다. 이미지는 브라우저에서만 처리됩니다.</p>
+    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h2 className="text-lg font-bold dark:text-slate-50">전자서명/도장 만들기</h2>
+      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">이름으로 이미지를 만들거나 직접 서명을 그릴 수 있습니다. 이미지는 브라우저에서만 처리됩니다.</p>
 
-      <div className="mt-5 grid grid-cols-3 border-b border-slate-200" role="tablist" aria-label="만들기 방식">
+      <div className="mt-5 grid grid-cols-3 border-b border-slate-200 dark:border-slate-700" role="tablist" aria-label="만들기 방식">
         {([
           ['signature', '서명 만들기'],
           ['stamp', '도장 만들기'],
@@ -316,7 +326,9 @@ function SignatureTool() {
             aria-selected={mode === value}
             onClick={() => changeMode(value)}
             className={`border-b-2 px-2 py-3 text-sm font-bold ${
-              mode === value ? 'border-blue-700 text-blue-800' : 'border-transparent text-slate-500 hover:text-slate-800'
+              mode === value
+                ? 'border-blue-700 text-blue-800 dark:border-blue-400 dark:text-blue-300'
+                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
           >
             {label}
@@ -327,7 +339,7 @@ function SignatureTool() {
       {mode !== 'draw' ? (
         <>
           <div className="mt-5 flex flex-wrap items-end gap-3">
-            <label className="min-w-[220px] flex-1 text-sm font-semibold">
+            <label className="min-w-[220px] flex-1 text-sm font-semibold dark:text-slate-200">
               <span className="mb-2 block">이름</span>
               <input
                 type="text"
@@ -336,56 +348,56 @@ function SignatureTool() {
                 onChange={(event) => setName(event.target.value)}
                 onKeyDown={(event) => { if (event.key === 'Enter') createDesigns(); }}
                 placeholder="이름을 입력하세요"
-                className="h-11 w-full rounded-md border border-slate-300 px-3 font-normal outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 font-normal outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-blue-400 dark:focus:ring-blue-900"
               />
             </label>
-            <span className="pb-3 text-xs text-slate-500">{name.length}/14</span>
+            <span className="pb-3 text-xs text-slate-500 dark:text-slate-400">{name.length}/14</span>
             <button type="button" onClick={createDesigns}
-              className="h-11 rounded-md border border-blue-700 px-5 text-sm font-bold text-blue-800 hover:bg-blue-50">
+              className="h-11 rounded-md border border-blue-700 px-5 text-sm font-bold text-blue-800 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-950/50">
               만들기
             </button>
           </div>
 
-          <div className="mt-5 grid min-h-52 grid-cols-2 gap-2 rounded-lg border border-dashed border-slate-300 p-3 sm:grid-cols-4">
+          <div className="mt-5 grid min-h-52 grid-cols-2 gap-2 rounded-lg border border-dashed border-slate-300 p-3 dark:border-slate-700 dark:bg-slate-950/40 sm:grid-cols-4">
             {designs.length ? designs.map((design, index) => (
               <button
                 key={`${design.label}-${index}`}
                 type="button"
                 aria-pressed={selectedDesign === index}
                 onClick={() => setSelectedDesign(index)}
-                className={`flex min-h-28 flex-col items-center justify-center gap-1 border bg-white p-2 transition ${
-                  selectedDesign === index ? 'border-blue-600 ring-2 ring-blue-100' : 'border-slate-200 hover:border-blue-300'
+                className={`paper-surface flex min-h-28 flex-col items-center justify-center gap-1 rounded-md border bg-white p-2 transition ${
+                  selectedDesign === index ? 'border-blue-600 ring-2 ring-blue-300' : 'border-slate-200 hover:border-blue-300'
                 }`}
               >
                 <img src={design.image} alt="" className="h-24 w-24 object-contain" />
-                <span className="text-xs text-slate-600">{design.label}</span>
+                <span className="text-xs font-medium text-slate-700">{design.label}</span>
               </button>
             )) : (
-              <p className="col-span-full self-start py-2 text-sm text-slate-400">
+              <p className="col-span-full self-start py-2 text-sm text-slate-400 dark:text-slate-500">
                 이름을 입력하고 만들기를 누르면 스타일을 선택할 수 있습니다.
               </p>
             )}
           </div>
-          <p className="mt-2 text-xs text-slate-500">
-            PNG는 200 × 200px 투명 캔버스로 저장됩니다. 도장 글씨는 ‘심동 / 현인’처럼 두 줄로 배치하며, 이름 뒤에 ‘인’을 붙입니다.
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            PNG는 200 × 200px 투명 캔버스로 저장됩니다. 도장 글씨는 ‘홍길 / 동인’처럼 두 줄로 배치하며, 이름 뒤에 ‘인’을 붙입니다.
           </p>
         </>
       ) : (
         <>
-          <p className="mt-4 text-sm text-slate-500">아래 영역에 마우스나 손가락으로 서명하세요.</p>
+          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">아래 영역에 마우스나 손가락으로 서명하세요.</p>
           <div className="mt-4 flex flex-wrap items-end gap-5">
-            <label className="text-sm font-semibold">
+            <label className="text-sm font-semibold dark:text-slate-200">
               <span className="mb-2 block">펜 색상</span>
               <input type="color" value={color} onChange={(event) => setColor(event.target.value)}
-                className="h-10 w-16 cursor-pointer rounded border border-slate-300 bg-white p-1" />
+                className="h-10 w-16 cursor-pointer rounded border border-slate-300 bg-white p-1 dark:border-slate-700 dark:bg-slate-800" />
             </label>
-            <label className="text-sm font-semibold">
+            <label className="text-sm font-semibold dark:text-slate-200">
               <span className="mb-2 block">펜 굵기: {penWidth}px</span>
               <input type="range" min="1" max="12" value={penWidth} onChange={(event) => setPenWidth(Number(event.target.value))}
                 className="h-10 w-36 accent-blue-600" />
             </label>
           </div>
-          <div className="mt-4 max-w-4xl overflow-hidden rounded-lg border border-slate-300 bg-white">
+          <div className="paper-surface mt-4 max-w-4xl overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-600">
             <canvas
               ref={canvasRef}
               aria-label="서명 입력 영역"
@@ -397,24 +409,24 @@ function SignatureTool() {
               onLostPointerCapture={endStroke}
             />
           </div>
-          <p className="mt-2 text-xs text-slate-500">직접 그린 서명도 배경이 투명한 PNG로 저장됩니다.</p>
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">직접 그린 서명도 배경이 투명한 PNG로 저장됩니다.</p>
         </>
       )}
 
       <div className="mt-5 flex flex-wrap gap-3">
         {mode === 'draw' && (
           <button type="button" onClick={clear} disabled={!hasSignature}
-            className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50">
+            className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
             전체 지우기
           </button>
         )}
         <button type="button" onClick={download}
           disabled={mode === 'draw' ? !hasSignature : designs.length === 0}
-          className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500">
+          className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 dark:disabled:bg-slate-800 dark:disabled:text-slate-500">
           PNG 다운로드
         </button>
       </div>
-      {error && <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300">{error}</p>}
     </section>
   );
 }

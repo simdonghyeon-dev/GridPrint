@@ -228,10 +228,10 @@ function PrintTool({ imageUrl, imageName }: { imageUrl: string | null; imageName
 
   return (
       <div className="grid w-full gap-6 xl:grid-cols-[340px_minmax(0,1fr)]">
-        <aside className="h-fit rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <aside className="h-fit rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-5">
-            <h2 className="text-lg font-bold text-slate-950">인쇄 설정</h2>
-            <p className="mt-1 text-sm text-slate-500">출력 기준을 선택하세요.</p>
+            <h2 className="text-lg font-bold text-slate-950 dark:text-slate-50">인쇄 설정</h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">출력 기준을 선택하세요.</p>
           </div>
 
           <div className="space-y-5">
@@ -241,8 +241,8 @@ function PrintTool({ imageUrl, imageName }: { imageUrl: string | null; imageName
             </div>
 
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-slate-800">A4 방향</legend>
-              <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-100 p-1">
+              <legend className="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-200">A4 방향</legend>
+              <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
                 <SegmentButton
                   active={orientation === 'portrait'}
                   label="세로"
@@ -259,9 +259,9 @@ function PrintTool({ imageUrl, imageName }: { imageUrl: string | null; imageName
             <SelectField label="여백" value={margin} options={marginOptions} onChange={setMargin} />
             <SelectField label="겹침 영역" value={overlap} options={overlapOptions} onChange={setOverlap} />
 
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <span className="text-sm font-bold text-slate-800">출력 요약</span>
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-700">
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-200">출력 요약</span>
                 <span className="rounded-md bg-blue-600 px-2.5 py-1 text-xs font-bold text-white">
                   {totalPages}장
                 </span>
@@ -279,7 +279,7 @@ function PrintTool({ imageUrl, imageName }: { imageUrl: string | null; imageName
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={!imageUrl || isGenerating}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
               >
                 {isGenerating && (
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -292,11 +292,11 @@ function PrintTool({ imageUrl, imageName }: { imageUrl: string | null; imageName
           </div>
         </aside>
 
-        <section className="min-h-[720px] rounded-lg border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <section className="min-h-[720px] rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
             <div>
-              <h2 className="text-lg font-bold text-slate-950">분할 인쇄 미리보기</h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <h2 className="text-lg font-bold text-slate-950 dark:text-slate-50">분할 인쇄 미리보기</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 {imageUrl
                   ? `A4 ${orientation === 'portrait' ? '세로' : '가로'} 기준, 여백 ${margin}mm, 겹침 ${overlap}mm`
                   : '이미지를 업로드하면 실제 출력 비율에 맞춘 분할선이 표시됩니다.'}
@@ -308,7 +308,7 @@ function PrintTool({ imageUrl, imageName }: { imageUrl: string | null; imageName
             </div>
           </div>
 
-          <div className="flex min-h-[642px] items-center justify-center bg-white p-6">
+          <div className="flex min-h-[642px] items-center justify-center bg-white p-6 dark:bg-slate-950/50">
             {imageUrl ? (
               <PrintPreview
                 columns={columns}
@@ -343,7 +343,7 @@ function NumberInput({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-semibold text-slate-800">{label}</span>
+      <span className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-200">{label}</span>
       <input
         type="number"
         min={1}
@@ -364,7 +364,7 @@ function NumberInput({
             onChange('1');
           }
         }}
-        className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base font-semibold text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base font-semibold text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-blue-400 dark:focus:ring-blue-900"
       />
     </label>
   );
@@ -385,8 +385,8 @@ function SegmentButton({
       onClick={onClick}
       className={`h-10 rounded-md text-sm font-semibold transition ${
         active
-          ? 'bg-white text-blue-700 shadow-sm'
-          : 'text-slate-600 hover:bg-white/70 hover:text-slate-950'
+          ? 'bg-white text-blue-700 shadow-sm dark:bg-slate-700 dark:text-blue-300'
+          : 'text-slate-600 hover:bg-white/70 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-700/60 dark:hover:text-slate-100'
       }`}
     >
       {label}
@@ -407,11 +407,11 @@ function SelectField({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-semibold text-slate-800">{label}</span>
+      <span className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-200">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-blue-400 dark:focus:ring-blue-900"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -426,8 +426,8 @@ function SelectField({
 function SummaryItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs font-medium text-slate-500">{label}</dt>
-      <dd className="mt-1 font-semibold text-slate-950">{value}</dd>
+      <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</dt>
+      <dd className="mt-1 font-semibold text-slate-950 dark:text-slate-100">{value}</dd>
     </div>
   );
 }
@@ -439,8 +439,8 @@ function NoticeBox({ type, message }: { type: NoticeType; message: string }) {
     <p
       className={`rounded-md border px-3 py-2 text-sm font-medium ${
         isSuccess
-          ? 'border-green-200 bg-green-50 text-green-700'
-          : 'border-red-200 bg-red-50 text-red-700'
+          ? 'border-green-200 bg-green-50 text-green-700 dark:border-green-900 dark:bg-green-950/60 dark:text-green-300'
+          : 'border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300'
       }`}
     >
       {message}
@@ -452,27 +452,29 @@ function InfoPill({ label, value, strong = false }: { label: string; value: stri
   return (
     <div
       className={`rounded-md border px-3 py-2 text-right ${
-        strong ? 'border-blue-100 bg-blue-50' : 'border-slate-200 bg-white'
+        strong
+          ? 'border-blue-100 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/60'
+          : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800'
       }`}
     >
-      <span className={`block text-[11px] font-semibold ${strong ? 'text-blue-700' : 'text-slate-500'}`}>
+      <span className={`block text-[11px] font-semibold ${strong ? 'text-blue-700 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400'}`}>
         {label}
       </span>
-      <span className={`text-sm font-bold ${strong ? 'text-blue-700' : 'text-slate-800'}`}>{value}</span>
+      <span className={`text-sm font-bold ${strong ? 'text-blue-700 dark:text-blue-200' : 'text-slate-800 dark:text-slate-100'}`}>{value}</span>
     </div>
   );
 }
 
 function EmptyPreview() {
   return (
-    <div className="flex w-full max-w-3xl flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 px-8 py-16 text-center">
-      <div className="grid h-40 w-28 grid-cols-2 grid-rows-3 gap-1 rounded-md border border-blue-200 bg-white p-2 shadow-sm">
+    <div className="flex w-full max-w-3xl flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 px-8 py-16 text-center dark:border-slate-700 dark:bg-slate-900/80">
+      <div className="grid h-40 w-28 grid-cols-2 grid-rows-3 gap-1 rounded-md border border-blue-200 bg-white p-2 shadow-sm dark:border-blue-800 dark:bg-slate-800">
         {Array.from({ length: 6 }, (_, index) => (
-          <div key={index} className="rounded-sm border border-blue-100 bg-blue-50" />
+          <div key={index} className="rounded-sm border border-blue-100 bg-blue-50 dark:border-blue-800/70 dark:bg-blue-950/60" />
         ))}
       </div>
-      <h3 className="mt-6 text-xl font-bold text-slate-950">이미지를 업로드하면 미리보기가 표시됩니다</h3>
-      <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">
+      <h3 className="mt-6 text-xl font-bold text-slate-950 dark:text-slate-100">이미지를 업로드하면 미리보기가 표시됩니다</h3>
+      <p className="mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
         위에서 파일을 선택하거나 끌어놓으면 분할선, 페이지 번호, 여백과 겹침 설정을 바로 확인할 수 있습니다.
       </p>
     </div>
@@ -582,18 +584,18 @@ function PrintPreview({
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <div className="flex w-full max-w-5xl items-center justify-between gap-3 rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-sm text-blue-800">
+      <div className="flex w-full max-w-5xl items-center justify-between gap-3 rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-sm text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-200">
         <span className="font-medium">파란 분할선을 드래그해서 자를 위치를 조정할 수 있습니다.</span>
         <button
           type="button"
           onClick={resetSplits}
-          className="rounded-md border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100"
+          className="rounded-md border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100 dark:border-blue-700 dark:bg-slate-800 dark:text-blue-200 dark:hover:bg-slate-700"
         >
           균등 분할
         </button>
       </div>
       <div
-        className="relative max-w-5xl touch-none overflow-hidden rounded-lg border border-slate-300 bg-white shadow-sm"
+        className="paper-surface relative max-w-5xl touch-none overflow-hidden rounded-lg border border-slate-300 bg-white shadow-sm"
         onPointerLeave={() => setActiveDrag(null)}
         onPointerMove={updateDraggedSplit}
         onPointerUp={() => setActiveDrag(null)}
@@ -689,9 +691,9 @@ function PrintPreview({
 
 function PreviewStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md border border-slate-200 bg-white px-3 py-2">
-      <span className="block text-xs font-medium text-slate-500">{label}</span>
-      <span className="font-semibold text-slate-950">{value}</span>
+    <div className="rounded-md border border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+      <span className="block text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="font-semibold text-slate-950 dark:text-slate-100">{value}</span>
     </div>
   );
 }
