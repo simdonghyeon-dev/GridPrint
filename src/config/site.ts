@@ -1,10 +1,10 @@
 const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 
 export const SITE_CONFIG = {
-  name: 'DocuKitLab',
-  koName: '도큐킷랩',
-  tagline: '서버 업로드 없는 100% 브라우저 로컬 문서·인쇄·이미지 웹툴',
-  siteUrl: (env.VITE_SITE_URL || 'https://docukitlab.com').replace(/\/+$/, ''),
+  name: 'HandyKitLab',
+  koName: '핸디킷랩',
+  tagline: '서버 업로드 없는 100% 브라우저 로컬 실무·생활 웹툴 실험실',
+  siteUrl: (env.VITE_SITE_URL || 'https://handykitlab.com').replace(/\/+$/, ''),
   adsenseClient: 'ca-pub-6886852537595745',
   adsensePublisherId: 'pub-6886852537595745',
   contactEmail: 'iphilip11@gmail.com',

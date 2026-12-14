@@ -48,7 +48,7 @@ export default function ImageCompressPage({ selection, error, onSelectFile }: Im
             최신 스마트폰 카메라와 고해상도 스캐너, 온라인 디자인 툴(미리캔버스, 캔바, 피그마 등)에서 저장한 이미지 파일은 한 장당 용량이 3MB~15MB에 달하는 경우가 흔합니다. 그러나 기업 채용 사이트의 증명사진 업로드 창, 정부24·홈택스 같은 전자민원 첨부 시스템, 사내 그룹웨어 게시판은 여전히 100KB~1MB 수준의 엄격한 파일 크기 제한을 두고 있어 업로드 오류가 빈번하게 발생합니다.
           </p>
           <p className="text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
-            DocuKitLab 로컬 이미지 압축기는 이미지의 가로·세로 픽셀 해상도(naturalWidth × naturalHeight)를 억지로 축소해 글자를 뭉개는 방식이 아니라, 원본 해상도는 100% 그대로 유지한 상태에서 브라우저의 HTML5 Canvas 인코더(`canvas.toBlob`)를 이용해 색상 양자화 계수(Quality 0.1~1.0)와 컨테이너 포맷(JPEG, PNG, WebP)을 재설계합니다. 특히 투명 배경이 포함된 PNG 이미지를 JPEG로 변환할 때 배경이 검게 깨지지 않도록 순백색(#FFFFFF) 레이어를 자동 합성한 뒤 인코딩하는 실무 보정 로직이 내장되어 있습니다.
+            HandyKitLab 로컬 이미지 압축기는 이미지의 가로·세로 픽셀 해상도(naturalWidth × naturalHeight)를 억지로 축소해 글자를 뭉개는 방식이 아니라, 원본 해상도는 100% 그대로 유지한 상태에서 브라우저의 HTML5 Canvas 인코더(`canvas.toBlob`)를 이용해 색상 양자화 계수(Quality 0.1~1.0)와 컨테이너 포맷(JPEG, PNG, WebP)을 재설계합니다. 특히 투명 배경이 포함된 PNG 이미지를 JPEG로 변환할 때 배경이 검게 깨지지 않도록 순백색(#FFFFFF) 레이어를 자동 합성한 뒤 인코딩하는 실무 보정 로직이 내장되어 있습니다.
           </p>
         </section>
 

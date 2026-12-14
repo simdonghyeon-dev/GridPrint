@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://docukitlab.com/sitemap.xml
+Sitemap: https://handykitlab.com/sitemap.xml

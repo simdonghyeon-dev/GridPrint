@@ -44,7 +44,7 @@ async function verify() {
     const robotsType = robotsRes.headers.get('content-type') || '';
     assert.ok(robotsType.includes('text/plain'), `/robots.txt Content-Type must be text/plain, got ${robotsType}`);
     const robotsBody = await robotsRes.text();
-    assert.ok(robotsBody.includes('Sitemap: https://docukitlab.com/sitemap.xml'), 'robots.txt must contain Sitemap');
+    assert.ok(robotsBody.includes('Sitemap: https://handykitlab.com/sitemap.xml'), 'robots.txt must contain Sitemap');
     assert.ok(!robotsBody.toLowerCase().includes('<!doctype html'), 'robots.txt must NOT return HTML fallback');
     console.log(`[Verify] OK /robots.txt -> 200 (${robotsType})`);
 
