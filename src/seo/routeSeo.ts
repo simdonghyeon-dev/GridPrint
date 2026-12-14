@@ -255,7 +255,7 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
 
     case '/about': {
       const title = `서비스 소개 | ${SITE_CONFIG.name}`;
-      const description = `${SITE_CONFIG.name}은 외부 서버 전송 없는 100% 클라이언트 로컬 기술을 바탕으로 A4 분할 인쇄, 이미지 용량 압축, 투명 전자서명·도장 도구를 무료로 제공하는 웹 유틸리티 연구소입니다.`;
+      const description = `${SITE_CONFIG.name}는 외부 서버 전송 없는 100% 클라이언트 로컬 기술을 바탕으로 A4 분할 인쇄, 이미지 용량 압축, 투명 전자서명·도장 도구를 무료로 제공하는 웹 유틸리티 허브입니다.`;
       return {
         title,
         description,

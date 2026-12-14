@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 {SITE_CONFIG.name}
               </span>
               <span className="text-xs font-medium text-slate-400">
-                무설치 로컬 웹툴 실험실
+                무설치 로컬 웹툴 허브
               </span>
             </Link>
             <div className="lg:hidden">

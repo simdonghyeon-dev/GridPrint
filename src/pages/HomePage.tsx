@@ -45,7 +45,7 @@ export default function HomePage() {
           서버 업로드 없이 브라우저에서 바로 쓰는 문서·인쇄·이미지 도구함
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base dark:text-slate-300">
-          {SITE_CONFIG.name}은 직장인·자영업자·학생이 자주 겪는 A4 대형 포스터 분할 인쇄, 첨부파일 이미지 용량 초과 해결, 한글·엑셀·워드용 투명 전자도장 생성을 한곳에서 해결하는 실무 웹 유틸리티 포털입니다. 모든 파일은 외부 서버로 전송되지 않고 내 기기 안에서만 안전하게 처리됩니다.
+          {SITE_CONFIG.name}는 직장인·자영업자·학생이 자주 겪는 A4 대형 포스터 분할 인쇄, 첨부파일 이미지 용량 초과 해결, 한글·엑셀·워드용 투명 전자도장 생성을 한곳에서 해결하는 실무 웹 유틸리티 포털입니다. 모든 파일은 외부 서버로 전송되지 않고 내 기기 안에서만 안전하게 처리됩니다.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link

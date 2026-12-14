@@ -246,12 +246,12 @@ export function AboutPage() {
 
         <div className="mt-8 space-y-8 text-sm leading-7 text-slate-700 dark:text-slate-300">
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-950 dark:text-slate-50">왜 {SITE_CONFIG.name}을 만들었나요?</h2>
+            <h2 className="text-xl font-bold text-slate-950 dark:text-slate-50">왜 {SITE_CONFIG.name}를 만들었나요?</h2>
             <p>
               사무실과 매장, 학교 현장에서 일하다 보면 &ldquo;A4 프린터밖에 없는데 큰 안내 포스터를 뽑아야 할 때&rdquo;, &ldquo;입사지원서 사진이나 민원 스캔본이 100KB·1MB 용량 제한에 걸려 업로드가 안 될 때&rdquo;, &ldquo;견적서·기안문 결재란에 배경이 투명한 도장 이미지를 깔끔하게 얹어야 할 때&rdquo;처럼 작지만 급한 문서 작업 병목을 자주 마주치게 됩니다.
             </p>
             <p>
-              하지만 이런 단순 작업을 위해 무거운 유료 그래픽 툴을 설치하거나, 개인정보와 사내 기밀이 담긴 원본 파일을 정체불명의 외부 변환 서버에 업로드하는 것은 보안상 큰 부담이 됩니다. <strong>{SITE_CONFIG.name}</strong>은 현대 웹 브라우저의 표준 그래픽 기술(HTML5 Canvas, Blob API, 로컬 PDF 엔진)만을 활용하여 <strong>&ldquo;내 파일이 내 기기 밖으로 단 1바이트도 나가지 않는 안전한 실무 웹툴&rdquo;</strong>을 누구나 무료로 쓸 수 있도록 구축되었습니다.
+              하지만 이런 단순 작업을 위해 무거운 유료 그래픽 툴을 설치하거나, 개인정보와 사내 기밀이 담긴 원본 파일을 정체불명의 외부 변환 서버에 업로드하는 것은 보안상 큰 부담이 됩니다. <strong>{SITE_CONFIG.name}</strong>는 현대 웹 브라우저의 표준 그래픽 기술(HTML5 Canvas, Blob API, 로컬 PDF 엔진)만을 활용하여 <strong>&ldquo;내 파일이 내 기기 밖으로 단 1바이트도 나가지 않는 안전한 실무 웹툴&rdquo;</strong>을 누구나 무료로 쓸 수 있도록 구축되었습니다.
             </p>
           </section>
 
