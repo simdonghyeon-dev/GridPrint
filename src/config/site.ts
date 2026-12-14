@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   adsenseClient: 'ca-pub-6886852537595745',
   adsensePublisherId: 'pub-6886852537595745',
   contactEmail: 'iphilip11@gmail.com',
-  naverVerification: env.VITE_NAVER_SITE_VERIFICATION || 'c0c2a2d43a8ad41cc890f30eef4a4e0c527ac05c',
+  naverVerification: env.VITE_NAVER_SITE_VERIFICATION || 'd47df4b894aa3e72b48f945e3bd567a38dafa342',
   googleVerification: env.VITE_GOOGLE_SITE_VERIFICATION || 'hxC7ciwGv4xeI-GygO6s338RBzPDy5xDBlssxT_5MBQ',
 } as const;
 
