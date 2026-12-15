@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 63 600 600" role="img" aria-label="NeatKitHub">
+  <g fill="#061B3D">
+    <path d="M78 326H548V527Q548 616 459 616H167Q78 616 78 527Z"/>
+    <path d="M207 253V216Q207 170 253 170H373Q419 170 419 216V253" fill="none" stroke="#061B3D" stroke-width="52"/>
+    <path fill="#00B894" d="M60 330C60 282 104 240 161 240H465C522 240 566 282 566 330Q566 354 542 354H84Q60 354 60 330Z"/>
+    <path d="M242 551V412L384 551V412" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="#FFBF00" d="M532 120Q545 98 558 120C570 153 568 151 601 163Q623 176 601 189C568 201 570 199 558 232Q545 254 532 232C520 199 522 201 489 189Q467 176 489 163C522 151 520 153 532 120Z"/>
+  </g>
+</svg>

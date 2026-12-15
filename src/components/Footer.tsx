@@ -1,5 +1,6 @@
 import { POLICY_NAV_ITEMS, PRIMARY_NAV_ITEMS, SITE_CONFIG } from '../config/site';
 import { Link } from '../router';
+import BrandLogo from './BrandLogo';
 
 const FEATURED_GUIDE_LINKS = [
   { path: '/guides/a4-poster-split-printing-basics', label: 'A4 대형 포스터 여백·겹침 인쇄법' },
@@ -17,9 +18,9 @@ export default function Footer() {
             <Link
               to="/"
               exact
-              className="inline-block text-lg font-extrabold text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-400"
+              className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
-              {SITE_CONFIG.name}
+              <BrandLogo />
             </Link>
             <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">
               {SITE_CONFIG.tagline}. 선택한 이미지 파일의 분할·압축·전자서명 작업은 사용자 브라우저에서 처리되며, 이미지 파일 자체를 외부 변환 서버에 업로드하지 않습니다. 방문 통계 등 사이트 운영에 필요한 별도 기술은 개인정보처리방침에 안내합니다.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 78 2176 570" role="img" aria-label="NeatKitHub">
+  <g fill="#061B3D">
+    <path d="M78 326H548V527Q548 616 459 616H167Q78 616 78 527Z"/>
+    <path d="M207 253V216Q207 170 253 170H373Q419 170 419 216V253" fill="none" stroke="#061B3D" stroke-width="52"/>
+    <path fill="#00B894" d="M60 330C60 282 104 240 161 240H465C522 240 566 282 566 330Q566 354 542 354H84Q60 354 60 330Z"/>
+    <path d="M242 551V412L384 551V412" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="#FFBF00" d="M532 120Q545 98 558 120C570 153 568 151 601 163Q623 176 601 189C568 201 570 199 558 232Q545 254 532 232C520 199 522 201 489 189Q467 176 489 163C522 151 520 153 532 120Z"/>
+  </g>
+  <g fill="#061B3D" fill-rule="evenodd">
+    <path d="M681 483V318L821 483V318" fill="none" stroke="#061B3D" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(2 0)" d="M912 448C917 471 944 476 969 464C984 457 994 459 1001 470C1010 485 1001 497 985 505C973 511 958 514 941 514C890 514 859 478 859 431C859 383 891 347 937 347C980 347 1011 379 1011 424Q1011 448 987 448ZM911 411H961C959 383 915 383 911 411Z"/>
+    <path transform="translate(10 0)" d="M1106 412Q1106 390 1080 390C1060 390 1051 401 1038 399C1020 396 1014 371 1035 359Q1056 347 1087 347Q1157 347 1157 415V486C1157 519 1111 523 1106 498C1097 509 1083 514 1065 514C1034 514 1013 495 1013 465C1013 432 1038 412 1081 412ZM1106 445H1086C1056 445 1055 477 1081 477Q1106 477 1106 450Z"/>
+    <path transform="translate(18 0)" id="t" d="M1181 348V331C1181 295 1236 295 1236 331V348H1246C1276 348 1276 392 1246 392H1236V450Q1236 465 1248 465C1274 465 1278 513 1237 513Q1181 513 1181 457V392C1152 392 1152 348 1181 348Z"/>
+    <path transform="translate(24 0)" d="M1306 318V483M1410 318L1317 406M1351 379L1415 483" stroke="#061B3D" stroke-width="59" stroke-linecap="round" fill="none"/>
+    <circle cx="1510" cy="313" r="27"/>
+    <rect x="1483" y="351" width="54" height="162" rx="27"/>
+    <use href="#t" x="370"/>
+  </g>
+  <g transform="translate(38 0)" fill="none" stroke="#007F66" stroke-width="59" stroke-linecap="round">
+    <path d="M1664 318V483M1664 401H1787M1787 318V483"/>
+    <path stroke-width="54" d="M1854 375V440C1854 504 1943 504 1943 440V375M2006 315V486"/>
+    <path stroke-width="52" transform="translate(2 0)" d="M2106 430C2106 506 2005 506 2005 430C2005 354 2106 354 2106 430Z"/>
+  </g>
+</svg>
