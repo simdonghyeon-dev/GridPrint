@@ -106,24 +106,48 @@ export default function ImageCompressPage({ selection, error, onSelectFile }: Im
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 어학시험·국가자격증 접수 마감 직전 4MB짜리 사진관 원본이 업로드되지 않을 때, JPEG + 화질 0.6~0.7 설정만으로 얼굴 깨짐 없이 90KB대 파일을 5초 만에 만들 수 있습니다.
               </p>
+              <Link
+                to="/guides/resume-photo-size-limit-compression"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                증명사진 100KB·300KB 용량 제한 맞춤 가이드 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">2. PNG 디자인 시안·캡처본의 비대한 용량 다이어트</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 화면 캡처나 웹 디자인 툴에서 무손실 PNG로 저장된 5MB짜리 발표 자료 이미지를 JPEG 또는 WebP 0.8로 변환해 사내 메신저와 이메일 첨부 제한을 가볍게 해결합니다.
               </p>
+              <Link
+                to="/guides/why-png-size-increases-and-alpha-white-fill"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                PNG 용량 증가 원인과 투명 배경 흰색 보정 원리 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">3. 현장 점검 사진 수십 장이 들어가는 엑셀·PPT 최적화</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 스마트폰 1,200만 화소 원본 사진을 보고서에 넣기 전 일괄 500KB 이하로 줄여 두면 보고서 열기·저장 속도와 이메일 발송 성공률이 비약적으로 향상됩니다.
               </p>
+              <Link
+                to="/guides/smartphone-heic-high-res-photo-diet"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                보고서용 고화소 사진 500KB 이하 경량화 기준 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">4. 보험 청구·행정 민원 모바일 촬영 서류 제출</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 스마트폰으로 촬영한 영수증·진단서·사업자등록증을 외부 서버 유출 걱정 없이 기기 안에서 즉시 1MB 미만 JPG로 압축해 모바일 민원 창구에 바로 제출할 수 있습니다.
               </p>
+              <Link
+                to="/guides/government-portal-scan-image-size-fix"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                정부24·홈택스 민원 스캔 서류 용량 압축 가이드 →
+              </Link>
             </div>
           </div>
         </section>

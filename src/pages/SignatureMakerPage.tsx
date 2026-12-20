@@ -60,7 +60,14 @@ export default function SignatureMakerPage() {
               <strong>제작 방식 탭 선택:</strong> 텍스트 입력만으로 필기 서명을 만들려면 <strong>서명 만들기</strong>, 전통 붉은 인장 이미지를 만들려면 <strong>도장 만들기</strong>, 손글씨 사인을 그리려면 <strong>직접 서명</strong> 탭을 누릅니다.
             </li>
             <li>
-              <strong>이름 입력 및 4종 스타일 비교 (자동 모드):</strong> 이름(최대 14자)을 입력하고 &ldquo;만들기&rdquo;를 누르면 4가지 서체 또는 테두리 디자인이 즉시 생성됩니다. 도장 모드에서는 한국 인장 관례에 따라 성명 뒤에 자동으로 &ldquo;인&rdquo; 자를 보완해 안정적인 2줄(또는 정사각 1열) 구도로 배치합니다.
+              <strong>이름 입력 및 4종 스타일 비교 (자동 모드):</strong> 이름(최대 14자)을 입력하고 &ldquo;만들기&rdquo;를 누르면 4가지 서체 또는 테두리 디자인이 즉시 생성됩니다. 도장 모드에서는 한국 인장 관례에 따라 성명 뒤에 자동으로 &ldquo;인&rdquo; 자를 보완해 안정적인 2줄(또는 정사각 1열) 구도로 배치합니다. (
+              <Link
+                to="/guides/korean-seal-two-row-layout-etiquette"
+                className="font-semibold text-blue-700 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              >
+                인(印) 자 2줄 배치 관례와 도장 테두리별 용도 보기
+              </Link>
+              )
             </li>
             <li>
               <strong>펜 색상·굵기 조절 후 필기 (직접 서명 모드):</strong> 기본 차콜 블랙이나 영문 계약서용 네이비 블루 등 원하는 펜 색상과 굵기(3~5px 권장)를 고른 뒤 캔버스에 마우스나 손가락·터치펜으로 사인을 그립니다. 마음에 들지 않으면 &ldquo;전체 지우기&rdquo;로 언제든 다시 그릴 수 있습니다.
@@ -95,24 +102,48 @@ export default function SignatureMakerPage() {
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 매번 문서를 종이로 뽑아 도장을 찍고 다시 스캔할 필요 없이, 엑셀 양식의 공급자 성명 옆에 원형·사각 투명 도장을 고정해 두고 10초 만에 깔끔한 PDF 견적서를 발송할 수 있습니다.
               </p>
+              <Link
+                to="/guides/excel-estimate-invoice-stamp-placement"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                엑셀 견적서·거래명세서 (인) 칸 투명 도장 고정법 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">2. 사내 기안문·품의서·업무일지 전자결재</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 한글(HWP)이나 그룹웨어 결재란에 타원형 막도장 또는 깔끔한 필기체 서명 PNG를 등록해 두면 재택·외근 중에도 막힘없이 결재 서류를 처리할 수 있습니다.
               </p>
+              <Link
+                to="/guides/hwp-approval-box-stamp-behind-text"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                한글(HWP) 결재란 표 밀림 없는 전자직인 설정법 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">3. 해외 거래처 영문 계약서(NDA) 및 동의서 서명</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 스마트폰이나 태블릿에서 &ldquo;직접 서명&rdquo; 탭을 열어 네이비·블랙 펜으로 자필 영문 사인을 그려 넣으면 글로벌 비즈니스 표준에 부합하는 자연스러운 전자서명이 완성됩니다.
               </p>
+              <Link
+                to="/guides/word-pdf-contract-handwritten-signature"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                MS 워드·PDF 영문 계약서 자필 전자서명 삽입 가이드 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">4. 동호회·학원·소규모 모임 수료증 및 확인서</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 상장, 교육 이수 확인증, 회비 정산 보고서 하단에 사각 도장 스타일을 배치하여 문서의 공식성과 시각적 신뢰도를 손쉽게 높일 수 있습니다.
               </p>
+              <Link
+                to="/guides/transparent-signature-stamp-for-office-docs"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                한글·엑셀·워드 투명 서명·도장 표준 삽입 절차 →
+              </Link>
             </div>
           </div>
         </section>

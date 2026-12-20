@@ -1,5 +1,5 @@
 import ResponsiveDataTable from '../components/ResponsiveDataTable';
-import { getAllGuides, getGuideBySlug } from '../content/guides';
+import { getGuideBySlug, getRelatedGuidesForSlug } from '../content/guides';
 import { Link } from '../router';
 import NotFoundPage from './NotFoundPage';
 
@@ -9,14 +9,7 @@ export default function GuideDetailPage({ slug }: { slug: string }) {
     return <NotFoundPage />;
   }
 
-  const allGuides = getAllGuides();
-  const sameCategory = allGuides.filter(
-    (item) => item.slug !== guide.slug && item.relatedToolPath === guide.relatedToolPath,
-  );
-  const crossCategory = allGuides.filter(
-    (item) => item.slug !== guide.slug && item.relatedToolPath !== guide.relatedToolPath,
-  );
-  const relatedGuides = [...sameCategory.slice(0, 4), ...crossCategory.slice(0, 2)];
+  const relatedGuides = getRelatedGuidesForSlug(guide.slug);
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">

@@ -17,7 +17,7 @@ export function getSiteConfig() {
 }
 
 export function getSitemapEntries(): SitemapEntry[] {
-  const today = '2026-12-14';
+  const today = '2026-12-21';
   const staticEntries: SitemapEntry[] = [
     { path: '/', lastmod: today, changefreq: 'weekly', priority: '1.0' },
     { path: '/split-print', lastmod: today, changefreq: 'weekly', priority: '0.9' },

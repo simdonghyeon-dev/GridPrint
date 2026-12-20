@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../config/site';
-import { getAllGuides } from '../content/guides';
+import { getFeaturedHomeGuides } from '../content/guides';
 import { Link } from '../router';
 
 const TOOL_CARDS = [
@@ -33,7 +33,7 @@ const TOOL_CARDS = [
 ] as const;
 
 export default function HomePage() {
-  const guides = getAllGuides().slice(0, 6);
+  const guides = getFeaturedHomeGuides();
 
   return (
     <div className="space-y-10">
@@ -180,7 +180,11 @@ export default function HomePage() {
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
                 <span>읽는 시간 약 {guide.readingMinutes}분</span>
-                <Link to={`/guides/${guide.slug}`} className="font-bold text-blue-700 hover:underline dark:text-blue-400">
+                <Link
+                  to={`/guides/${guide.slug}`}
+                  aria-label={`자세히 읽기: ${guide.title}`}
+                  className="font-bold text-blue-700 hover:underline dark:text-blue-400"
+                >
                   자세히 읽기
                 </Link>
               </div>

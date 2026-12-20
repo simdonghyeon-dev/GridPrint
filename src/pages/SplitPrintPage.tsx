@@ -76,10 +76,24 @@ export default function SplitPrintPage({ selection, error, onSelectFile }: Split
               <strong>여백과 겹침 영역(Overlap) 지정:</strong> 일반 프린터의 가장자리 잘림을 막기 위해 여백은 5mm(또는 10mm), 이어 붙일 풀칠 여유분인 겹침 영역은 5mm~10mm로 설정하는 것이 가장 실패가 적습니다.
             </li>
             <li>
-              <strong>파란 분할선 드래그로 경계 미세 조정:</strong> 인물 사진의 눈·코·입이나 핵심 제목 글자, QR코드 한가운데를 절단선이 가로지른다면 미리보기 화면의 파란 분할선 핸들을 마우스나 터치로 드래그해 안전한 여백 구간으로 옮겨 줍니다.
+              <strong>파란 분할선 드래그로 경계 미세 조정:</strong> 인물 사진의 눈·코·입이나 핵심 제목 글자, QR코드 한가운데를 절단선이 가로지른다면 미리보기 화면의 파란 분할선 핸들을 마우스나 터치로 드래그해 안전한 여백 구간으로 옮겨 줍니다. (
+              <Link
+                to="/guides/prevent-face-text-cut-split-line"
+                className="font-semibold text-blue-700 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              >
+                비균등 분할선 조정 노하우 보기
+              </Link>
+              )
             </li>
             <li>
-              <strong>100% 실제 크기로 인쇄 후 조립:</strong> 생성된 다중 페이지 PDF를 다운로드한 뒤 인쇄 창에서 배율을 반드시 &ldquo;실제 크기(100%)&rdquo;로 맞춰 출력하고, 페이지 하단 번호(1/4, 2/4...) 순서대로 배열해 한쪽 흰 여백만 재단하여 겹침 그림 위에 맞춰 부착합니다.
+              <strong>100% 실제 크기로 인쇄 후 조립:</strong> 생성된 다중 페이지 PDF를 다운로드한 뒤 인쇄 창에서 배율을 반드시 &ldquo;실제 크기(100%)&rdquo;로 맞춰 출력하고, 페이지 하단 번호(1/4, 2/4...) 순서대로 배열해 한쪽 흰 여백만 재단하여 겹침 그림 위에 맞춰 부착합니다. (
+              <Link
+                to="/guides/pdf-print-actual-size-vs-fit-page"
+                className="font-semibold text-blue-700 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              >
+                크롬·엣지·아크로뱃 100% 실제 크기 설정법
+              </Link>
+              )
             </li>
           </ol>
         </section>
@@ -113,24 +127,48 @@ export default function SplitPrintPage({ selection, error, onSelectFile }: Split
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 신메뉴 출시나 임시 휴무 안내가 필요할 때 인쇄소 배송을 기다릴 필요 없이 미리캔버스·캔바 이미지를 2×2로 분할 출력하고 A4 코팅기로 코팅해 당일 매장에 게시할 수 있습니다.
               </p>
+              <Link
+                to="/guides/store-pop-menu-banner-diy-coating"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                매장 POP·현수막 배너 분할 출력 및 코팅 제작법 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">2. 학교·유치원·학원 게시판 및 행사 보드</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 학급 규칙표, 발표회 배경 타이틀, 진로 안내 포스터를 3×2 또는 3×3으로 출력한 뒤 우드락 보드 위에 부착하면 비용 부담 없이 깔끔한 대형 교구를 완성할 수 있습니다.
               </p>
+              <Link
+                to="/guides/a4-poster-split-printing-basics"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                여백 오차 없는 대형 포스터 분할 인쇄 기초 가이드 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">3. 인테리어·건설 현장 도면 및 배선도 검토</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 A4 1장에 축소하면 치수 숫자가 보이지 않는 정밀 평면도와 시스템 아키텍처 다이어그램을 4~6장으로 분할 출력하여 현장 미팅에서 선명하게 검토할 수 있습니다.
               </p>
+              <Link
+                to="/guides/blueprint-cad-floorplan-a4-tiling"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                대형 도면·평면도 A4 타일 번호 맞춤 출력 팁 →
+              </Link>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">4. 목공·재봉·공예 실물 크기(1:1) 도안 본뜨기</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 가죽 공예, 의류 패턴, 목공 타공 위치 도안 이미지를 원하는 실측 밀리미터 비율에 맞춰 분할 인쇄한 뒤 이어 붙이면 정확한 실물 본뜨기 작업지로 활용할 수 있습니다.
               </p>
+              <Link
+                to="/guides/a4-to-a3-a2-a1-size-calculation"
+                className="mt-3 inline-block text-xs font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
+                A4 분할 매수별 실제 완성 치수(mm) 계산표 →
+              </Link>
             </div>
           </div>
         </section>

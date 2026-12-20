@@ -75,7 +75,11 @@ export default function GuidesListPage() {
 
             <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
               <span className="text-slate-500 dark:text-slate-400">읽는 시간 약 {guide.readingMinutes}분</span>
-              <Link to={`/guides/${guide.slug}`} className="font-bold text-blue-700 hover:underline dark:text-blue-400">
+              <Link
+                to={`/guides/${guide.slug}`}
+                aria-label={`가이드 읽기 → ${guide.title}`}
+                className="font-bold text-blue-700 hover:underline dark:text-blue-400"
+              >
                 가이드 읽기 →
               </Link>
             </div>
