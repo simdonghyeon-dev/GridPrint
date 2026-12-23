@@ -161,26 +161,32 @@ export default function CampfireTool() {
   const soundOnRef = useRef(soundOn);
   soundOnRef.current = soundOn;
 
-  const playCrackle = useCallback((volume = 0.22) => {
+  const playCrackle = useCallback((volume = 0.36, isSnap = false) => {
     const ctx = audioCtxRef.current;
     if (!ctx || ctx.state !== 'running') return;
-    const duration = 0.015 + Math.random() * 0.04;
+    // isSnap: 굵은 장작 튀는 "딱!" 소리 / false: 작은 불티 "틱, 칙" 소리
+    const duration = isSnap
+      ? 0.02 + Math.random() * 0.025
+      : 0.005 + Math.random() * 0.012;
     const bufferSize = Math.floor(ctx.sampleRate * duration);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
+      const env = Math.pow(1 - i / bufferSize, isSnap ? 2.0 : 2.8);
+      data[i] = (Math.random() * 2 - 1) * env;
     }
     const source = ctx.createBufferSource();
     source.buffer = buffer;
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.frequency.value = 1100 + Math.random() * 2800;
-    filter.Q.value = 1.6 + Math.random() * 2.5;
+    filter.frequency.value = isSnap
+      ? 850 + Math.random() * 1100
+      : 2600 + Math.random() * 3800;
+    filter.Q.value = isSnap ? 1.2 + Math.random() * 1.4 : 2.0 + Math.random() * 2.5;
 
     const gain = ctx.createGain();
-    gain.gain.value = volume * (0.5 + Math.random() * 0.8);
+    gain.gain.value = volume * (0.65 + Math.random() * 0.7);
 
     source.connect(filter);
     filter.connect(gain);
@@ -218,10 +224,25 @@ export default function CampfireTool() {
     }
     if (!soundOnRef.current) return;
     const heatFactor = Math.max(0.25, heatRef.current / 100);
-    const delay = (180 + Math.random() * 900) / (0.6 + heatFactor * 0.9);
+    const delay = (80 + Math.random() * 370) / (0.65 + heatFactor * 0.75);
     crackleTimerRef.current = window.setTimeout(() => {
       if (soundOnRef.current) {
-        playCrackle(0.14 + heatFactor * 0.16);
+        const isSnap = Math.random() < 0.35;
+        const baseVol = (isSnap ? 0.28 : 0.22) + heatFactor * 0.2;
+        playCrackle(baseVol, isSnap);
+
+        // 랜덤으로 20~75ms 간격의 연속 "따닥!" 버스트 재생
+        const burstRoll = Math.random();
+        if (burstRoll < 0.45) {
+          setTimeout(() => {
+            if (soundOnRef.current) playCrackle(baseVol * 0.85, Math.random() < 0.5);
+          }, 22 + Math.random() * 48);
+        }
+        if (burstRoll < 0.16) {
+          setTimeout(() => {
+            if (soundOnRef.current) playCrackle(baseVol * 0.7, false);
+          }, 75 + Math.random() * 55);
+        }
         scheduleCrackle();
       }
     }, delay);
@@ -268,7 +289,7 @@ export default function CampfireTool() {
         await ctx.resume();
       }
       if (rumbleGainRef.current) {
-        rumbleGainRef.current.gain.setTargetAtTime(0.16 + (heatRef.current / 100) * 0.18, ctx.currentTime, 0.2);
+        rumbleGainRef.current.gain.setTargetAtTime(0.09 + (heatRef.current / 100) * 0.1, ctx.currentTime, 0.2);
       }
       soundOnRef.current = true;
       setSoundOn(true);
@@ -738,7 +759,7 @@ export default function CampfireTool() {
 
       if (soundOnRef.current && rumbleGainRef.current && audioCtxRef.current) {
         rumbleGainRef.current.gain.setTargetAtTime(
-          0.14 + Math.min(1, heatNorm) * 0.2,
+          0.08 + Math.min(1, heatNorm) * 0.11,
           audioCtxRef.current.currentTime,
           0.25,
         );
