@@ -1,6 +1,6 @@
 import { SITE_CONFIG } from '../config/site';
 import { getGuideBySlug } from '../content/guides';
-import { ID_PHOTO_CROP_FAQS, IMAGE_COMPRESS_FAQS, SIGNATURE_MAKER_FAQS, SPLIT_PRINT_FAQS } from '../content/toolFaqs';
+import { CAMPFIRE_FAQS, ID_PHOTO_CROP_FAQS, IMAGE_COMPRESS_FAQS, SIGNATURE_MAKER_FAQS, SPLIT_PRINT_FAQS } from '../content/toolFaqs';
 import type { FaqItem } from '../content/toolFaqs';
 import { normalizePath } from '../router';
 
@@ -223,6 +223,34 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
             ],
           }),
           buildFaqSchema(SIGNATURE_MAKER_FAQS),
+        ],
+      };
+    }
+
+    case '/campfire': {
+      const title = `캠핑장 불멍 — 장작 넣기 · 장작 소리 ON/OFF | ${SITE_CONFIG.name}`;
+      const description =
+        '화면을 터치하거나 스페이스바를 눌러 장작을 직접 던져 넣는 온라인 캠핑장 불멍 페이지입니다. 좌우 슬라이드로 숲속 밤·바닷가·겨울 눈·노을 배경을 전환하고 타닥타닥 장작 소리와 함께 휴식하세요.';
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'website',
+        robots: 'index, follow',
+        jsonLd: [
+          buildWebAppSchema({
+            name: '캠핑장 불멍 (장작 넣기 · 장작 소리)',
+            url: canonicalUrl,
+            description,
+            applicationSubCategory: 'Relaxation & Focus Utility',
+            featureList: [
+              '화면 터치/클릭 및 스페이스바로 장작 무제한 투척 애니메이션',
+              '좌우 슬라이드 및 방향키로 4종 캠핑장 배경 크로스페이드 전환',
+              'Web Audio API 실시간 장작 타는 소리(타닥타닥) ON/OFF',
+              '전체 화면 모드 및 오늘 넣은 장작 개수 기록',
+            ],
+          }),
+          buildFaqSchema(CAMPFIRE_FAQS),
         ],
       };
     }

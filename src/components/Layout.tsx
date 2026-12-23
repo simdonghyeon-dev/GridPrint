@@ -24,6 +24,13 @@ function GroupIcon({ id }: { id: string }) {
       </svg>
     );
   }
+  if (id === 'relax') {
+    return (
+      <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 2c.5 3.5 4 5.5 4 10a4 4 0 1 1-8 0c0-2.5 1.5-4.5 2-6 1 1.5 2 2 2 2s.5-3 0-6z" />
+      </svg>
+    );
+  }
   if (id === 'guides') {
     return (
       <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

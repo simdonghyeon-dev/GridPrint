@@ -52,6 +52,15 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: 'relax',
+    label: '휴식 · 집중',
+    description: '불멍 및 휴식 도구',
+    defaultPath: '/campfire',
+    tabs: [
+      { path: '/campfire', label: '불멍' },
+    ],
+  },
+  {
     id: 'guides',
     label: '실무 가이드',
     description: '활용 팁 및 문제 해결',

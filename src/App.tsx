@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ImageSelection } from './components/ImageDropzone';
 import Layout from './components/Layout';
+import CampfirePage from './pages/CampfirePage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesListPage from './pages/GuidesListPage';
 import HomePage from './pages/HomePage';
@@ -42,6 +43,9 @@ function AppRoutes({
   }
   if (pathname === '/signature-maker') {
     return <SignatureMakerPage />;
+  }
+  if (pathname === '/campfire') {
+    return <CampfirePage />;
   }
   if (pathname === '/guides') {
     return <GuidesListPage />;
