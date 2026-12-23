@@ -1,6 +1,6 @@
 import { SITE_CONFIG } from '../config/site';
 import { getGuideBySlug } from '../content/guides';
-import { IMAGE_COMPRESS_FAQS, SIGNATURE_MAKER_FAQS, SPLIT_PRINT_FAQS } from '../content/toolFaqs';
+import { ID_PHOTO_CROP_FAQS, IMAGE_COMPRESS_FAQS, SIGNATURE_MAKER_FAQS, SPLIT_PRINT_FAQS } from '../content/toolFaqs';
 import type { FaqItem } from '../content/toolFaqs';
 import { normalizePath } from '../router';
 
@@ -167,6 +167,34 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
             ],
           }),
           buildFaqSchema(IMAGE_COMPRESS_FAQS),
+        ],
+      };
+    }
+
+    case '/id-photo-crop': {
+      const title = `증명사진·이력서 사진 규격 자르기 (3×4cm·여권 3.5×4.5cm·px) | ${SITE_CONFIG.name}`;
+      const description =
+        '반명함판(3×4cm), 여권·운전면허(3.5×4.5cm), 정사각형 프로필(1:1) 또는 직접 입력한 픽셀 크기에 맞춰 얼굴 가이드선으로 정확하게 자르세요. 서버 업로드 없이 브라우저에서 즉시 저장됩니다.';
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'website',
+        robots: 'index, follow',
+        jsonLd: [
+          buildWebAppSchema({
+            name: '증명사진·이력서 사진 규격 자르기',
+            url: canonicalUrl,
+            description,
+            applicationSubCategory: 'Image Crop & ID Photo Utility',
+            featureList: [
+              '반명함판(3×4cm), 여권·운전면허(3.5×4.5cm), 프로필(1:1), 직접 px 입력 지원',
+              '300 DPI / 150 DPI 기준 출력 픽셀 자동 계산',
+              '머리끝·눈높이·턱선 얼굴 위치 가이드선 및 드래그·확대·회전 조작',
+              'JPG·PNG 포맷 저장 및 예상 파일 용량 실시간 확인',
+            ],
+          }),
+          buildFaqSchema(ID_PHOTO_CROP_FAQS),
         ],
       };
     }

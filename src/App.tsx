@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesListPage from './pages/GuidesListPage';
 import HomePage from './pages/HomePage';
+import IdPhotoCropPage from './pages/IdPhotoCropPage';
 import ImageCompressPage from './pages/ImageCompressPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { AboutPage, ContactPage, PrivacyPage, TermsPage } from './pages/PolicyPages';
@@ -35,6 +36,9 @@ function AppRoutes({
   }
   if (pathname === '/image-compress') {
     return <ImageCompressPage selection={selection} error={error} onSelectFile={onSelectFile} />;
+  }
+  if (pathname === '/id-photo-crop') {
+    return <IdPhotoCropPage selection={selection} error={error} onSelectFile={onSelectFile} />;
   }
   if (pathname === '/signature-maker') {
     return <SignatureMakerPage />;

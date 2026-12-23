@@ -22,6 +22,15 @@ const TOOL_CARDS = [
     cta: '이미지 압축 시작하기',
   },
   {
+    path: '/id-photo-crop',
+    badge: '증명사진 · 규격',
+    title: '증명사진 규격 자르기',
+    description:
+      '반명함판(3×4cm), 여권·운전면허(3.5×4.5cm), 정사각형 프로필(1:1) 또는 직접 입력한 픽셀 크기에 맞춰 얼굴 위치와 비율을 자릅니다.',
+    highlights: ['300/150 DPI 출력 픽셀 자동 계산', '머리끝·눈높이·턱선 얼굴 가이드선', '드래그 이동 · 확대 · 90° 회전'],
+    cta: '증명사진 자르기',
+  },
+  {
     path: '/signature-maker',
     badge: '전자결재 · 계약서',
     title: '투명 전자서명·도장 만들기',
@@ -73,7 +82,7 @@ export default function HomePage() {
         <div className="flex items-end justify-between">
           <div>
             <h2 id="tools-heading" className="text-xl font-bold text-slate-950 sm:text-2xl dark:text-slate-50">
-              핵심 실무 웹툴 3종
+              핵심 실무 웹툴 4종
             </h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               프로그램 설치나 회원가입 없이 필요한 도구를 선택해 즉시 작업하세요.
@@ -81,7 +90,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {TOOL_CARDS.map((card) => (
             <article
               key={card.path}

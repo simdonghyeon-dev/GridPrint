@@ -22,6 +22,7 @@ export function getSitemapEntries(): SitemapEntry[] {
     { path: '/', lastmod: today, changefreq: 'weekly', priority: '1.0' },
     { path: '/split-print', lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { path: '/image-compress', lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { path: '/id-photo-crop', lastmod: '2026-12-23', changefreq: 'weekly', priority: '0.9' },
     { path: '/signature-maker', lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { path: '/guides', lastmod: today, changefreq: 'weekly', priority: '0.8' },
   ];
