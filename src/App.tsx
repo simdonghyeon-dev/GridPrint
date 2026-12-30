@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ImageSelection } from './components/ImageDropzone';
 import Layout from './components/Layout';
 import CampfirePage from './pages/CampfirePage';
+import FishingPage from './pages/FishingPage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesListPage from './pages/GuidesListPage';
 import HomePage from './pages/HomePage';
@@ -46,6 +47,9 @@ function AppRoutes({
   }
   if (pathname === '/campfire') {
     return <CampfirePage />;
+  }
+  if (pathname === '/fishing') {
+    return <FishingPage />;
   }
   if (pathname === '/guides') {
     return <GuidesListPage />;

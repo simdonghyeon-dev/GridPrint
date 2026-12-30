@@ -1,6 +1,6 @@
 import { SITE_CONFIG } from '../config/site';
 import { getGuideBySlug } from '../content/guides';
-import { CAMPFIRE_FAQS, ID_PHOTO_CROP_FAQS, IMAGE_COMPRESS_FAQS, SIGNATURE_MAKER_FAQS, SPLIT_PRINT_FAQS } from '../content/toolFaqs';
+import { CAMPFIRE_FAQS, FISHING_FAQS, ID_PHOTO_CROP_FAQS, IMAGE_COMPRESS_FAQS, SIGNATURE_MAKER_FAQS, SPLIT_PRINT_FAQS } from '../content/toolFaqs';
 import type { FaqItem } from '../content/toolFaqs';
 import { normalizePath } from '../router';
 
@@ -251,6 +251,34 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
             ],
           }),
           buildFaqSchema(CAMPFIRE_FAQS),
+        ],
+      };
+    }
+
+    case '/fishing': {
+      const title = `물멍 낚시 — 찌 던지기 · 물소리 ON/OFF | ${SITE_CONFIG.name}`;
+      const description =
+        '화면을 터치하거나 스페이스바를 눌러 찌를 던지고 입질이 오면 물고기를 낚는 온라인 물멍 낚시 페이지입니다. 좌우 슬라이드로 새벽 호수·계곡·방파제·밤바다 배경을 전환하고 잔잔한 물소리와 함께 휴식하세요.';
+      return {
+        title,
+        description,
+        canonicalUrl,
+        ogType: 'website',
+        robots: 'index, follow',
+        jsonLd: [
+          buildWebAppSchema({
+            name: '물멍 낚시 (찌 던지기 · 물소리)',
+            url: canonicalUrl,
+            description,
+            applicationSubCategory: 'Relaxation & Focus Utility',
+            featureList: [
+              '화면 터치/클릭 및 스페이스바로 찌 던지기 및 입질 낚시',
+              '좌우 슬라이드 및 방향키로 4종 물가 배경 크로스페이드 전환',
+              'Web Audio API 실시간 잔잔한 물소리 및 첨벙 효과음 ON/OFF',
+              '전체 화면 모드 및 오늘 잡은 물고기 마리 수 기록',
+            ],
+          }),
+          buildFaqSchema(FISHING_FAQS),
         ],
       };
     }
