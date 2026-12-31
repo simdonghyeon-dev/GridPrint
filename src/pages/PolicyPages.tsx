@@ -49,7 +49,7 @@ export function PrivacyPage() {
               2. 이미지 및 서명 데이터의 브라우저 처리(Client-Side Processing)
             </h2>
             <p>
-              본 사이트에서 제공하는 <strong>A4 분할 인쇄 도우미</strong>, <strong>로컬 이미지 압축·변환기</strong>, <strong>투명 전자서명·도장 생성기</strong>의 파일 읽기·이미지 렌더링·PDF 변환·PNG 생성 작업은 이용자 기기의 웹 브라우저(Client-side HTML5 Canvas API, Blob URL 및 JavaScript 엔진)에서 실행되며, 선택한 이미지 파일을 외부 변환 서버에 업로드하지 않습니다.
+              본 사이트에서 제공하는 <strong>A4 분할 인쇄 도우미</strong>, <strong>로컬 이미지 압축·변환기</strong>, <strong>증명사진·이력서 사진 규격 자르기</strong>, <strong>투명 배경 전자서명·도장 생성기</strong>의 파일 읽기·이미지 자르기·렌더링·PDF 변환·PNG 생성 작업은 이용자 기기의 웹 브라우저(Client-side HTML5 Canvas API, Blob URL 및 JavaScript 엔진)에서 실행되며, 선택한 이미지 파일을 외부 변환 서버에 업로드하지 않습니다. 또한 <strong>불멍·물멍 낚시</strong> 등 휴식·집중 웹툴 역시 브라우저 내부에서 동작하며 별도의 개인정보를 수집하지 않습니다.
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-6 text-slate-700 dark:text-slate-300">
               <li>이용자가 선택하거나 끌어다 놓은 원본 이미지 파일은 외부 원격 서버로 업로드·전송·저장되지 않습니다.</li>
@@ -100,7 +100,7 @@ export function PrivacyPage() {
                 에 접속하면 제3자 광고 제공업체의 맞춤형 광고용 쿠키 사용을 일괄 차단할 수 있습니다.
               </li>
               <li>
-                <strong>브라우저 쿠키 거부 설정:</strong> 이용자는 사용 중인 웹 브라우저(Chrome, Edge, Safari, Firefox 등)의 [설정 → 개인정보 보호 및 보안 → 쿠키 및 기타 사이트 데이터] 메뉴에서 쿠키 저장을 거부하거나 저장된 쿠키를 삭제할 수 있습니다. 쿠키 저장을 거부하더라도 본 사이트의 3종 웹툴 기능은 정상적으로 이용할 수 있습니다.
+                <strong>브라우저 쿠키 거부 설정:</strong> 이용자는 사용 중인 웹 브라우저(Chrome, Edge, Safari, Firefox 등)의 [설정 → 개인정보 보호 및 보안 → 쿠키 및 기타 사이트 데이터] 메뉴에서 쿠키 저장을 거부하거나 저장된 쿠키를 삭제할 수 있습니다. 쿠키 저장을 거부하더라도 본 사이트의 모든 웹툴 기능은 정상적으로 이용할 수 있습니다.
               </li>
             </ul>
           </section>
@@ -169,7 +169,9 @@ export function TermsPage() {
             <ul className="list-disc space-y-1 pl-6">
               <li>A4 분할 인쇄 다중 페이지 PDF 생성 도구 (`/split-print`)</li>
               <li>브라우저 로컬 이미지 용량 압축 및 포맷(JPEG·PNG·WebP) 변환 도구 (`/image-compress`)</li>
+              <li>증명사진·이력서 사진 규격 자르기 도구 (`/id-photo-crop`)</li>
               <li>투명 배경 전자서명·도장 PNG 생성 및 직접 서명 도구 (`/signature-maker`)</li>
+              <li>휴식·집중을 위한 브라우저 불멍·물멍 낚시 도구 (`/campfire`, `/fishing`)</li>
               <li>문서·인쇄·이미지 문제 해결 실무 가이드 아티클 (`/guides`)</li>
             </ul>
           </section>
@@ -295,14 +297,30 @@ export function AboutPage() {
                 — 해상도 유지 화질 최적화, JPEG·PNG·WebP 포맷 변환 및 투명 배경 흰색 자동 보정
               </li>
               <li>
+                <Link to="/id-photo-crop" className="font-bold text-blue-700 hover:underline dark:text-blue-400">
+                  3. 증명사진·이력서 사진 규격 자르기 (/id-photo-crop)
+                </Link>{' '}
+                — 반명함판(3×4cm)·여권(3.5×4.5cm)·1:1·직접 입력 픽셀 기준 얼굴 가이드선 맞춤 자르기
+              </li>
+              <li>
                 <Link to="/signature-maker" className="font-bold text-blue-700 hover:underline dark:text-blue-400">
-                  3. 투명 배경 전자서명·도장 생성기 (/signature-maker)
+                  4. 투명 배경 전자서명·도장 생성기 (/signature-maker)
                 </Link>{' '}
                 — 성명 기반 서명·인장 8종 자동 제작 및 마우스·터치 직접 서명 200×200px 투명 PNG 출력
               </li>
               <li>
+                <Link to="/campfire" className="font-bold text-blue-700 hover:underline dark:text-blue-400">
+                  5. 휴식·집중 웹툴 — 불멍 (/campfire)
+                </Link>{' '}
+                ·{' '}
+                <Link to="/fishing" className="font-bold text-blue-700 hover:underline dark:text-blue-400">
+                  물멍 낚시 (/fishing)
+                </Link>{' '}
+                — 배경 전환과 Web Audio 사운드를 지원하는 브라우저 휴식 공간
+              </li>
+              <li>
                 <Link to="/guides" className="font-bold text-blue-700 hover:underline dark:text-blue-400">
-                  4. 문서·인쇄·이미지 실무 활용 가이드 (/guides)
+                  6. 문서·인쇄·이미지 실무 활용 가이드 (/guides)
                 </Link>{' '}
                 — 현장에서 바로 참고하는 {guideCount}편의 단계별 트러블슈팅 칼럼
               </li>
@@ -372,7 +390,7 @@ export function ContactPage() {
               본 사이트는 이용자의 파일이나 작업 이력을 서버에 수집하지 않기 때문에, 오류를 제보해 주실 때 아래 항목을 간단히 함께 적어 보내주시면 원인을 정확히 재현하고 해결하는 데 큰 도움이 됩니다.
             </p>
             <ul className="list-disc space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 py-4 pl-9 pr-5 dark:border-slate-700 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300">
-              <li>사용하신 도구 이름 (분할 인쇄 / 이미지 압축 / 전자서명·도장 중 선택)</li>
+              <li>사용하신 도구 이름 (분할 인쇄 / 이미지 압축 / 증명사진 자르기 / 전자서명·도장 / 불멍 / 물멍 낚시 중 선택)</li>
               <li>접속 기기 및 운영체제 (예: Windows 11 PC, macOS, iPhone iOS, Galaxy Android)</li>
               <li>사용 브라우저 종류 (예: Chrome, Edge, Safari, 카카오톡 인앱 브라우저 등)</li>
               <li>원본 이미지 포맷 및 대략적인 용량·해상도 (※ 개인정보 보호를 위해 민감한 원본 서류 파일 자체는 메일에 첨부하지 마세요!)</li>

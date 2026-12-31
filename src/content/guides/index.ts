@@ -1,3 +1,4 @@
+import { ID_PHOTO_CROP_GUIDES } from './idPhotoCropGuides';
 import { IMAGE_COMPRESS_GUIDES } from './imageCompressGuides';
 import { SIGNATURE_AND_DOC_GUIDES } from './signatureAndDocGuides';
 import { SPLIT_PRINT_GUIDES } from './splitPrintGuides';
@@ -8,6 +9,7 @@ export type { GuideArticle, GuideCategory, GuideSection };
 export const GUIDE_ARTICLES: GuideArticle[] = [
   ...SPLIT_PRINT_GUIDES,
   ...IMAGE_COMPRESS_GUIDES,
+  ...ID_PHOTO_CROP_GUIDES,
   ...SIGNATURE_AND_DOC_GUIDES,
 ];
 
@@ -26,10 +28,10 @@ export function getGuideBySlug(slug: string): GuideArticle | undefined {
   return GUIDE_ARTICLES.find((guide) => guide.slug === slug);
 }
 
-const ALL_TOOL_PATHS = ['/split-print', '/image-compress', '/signature-maker'] as const;
+const ALL_TOOL_PATHS = ['/split-print', '/image-compress', '/id-photo-crop', '/signature-maker'] as const;
 
 export function getGuidesByTool(
-  toolPath: '/split-print' | '/image-compress' | '/signature-maker',
+  toolPath: '/split-print' | '/image-compress' | '/id-photo-crop' | '/signature-maker',
 ): GuideArticle[] {
   return GUIDE_ARTICLES.filter((guide) => guide.relatedToolPath === toolPath);
 }

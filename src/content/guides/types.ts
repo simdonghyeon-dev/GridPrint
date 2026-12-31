@@ -19,7 +19,7 @@ export type GuideArticle = {
   publishedAt: string;
   updatedAt: string;
   readingMinutes: number;
-  relatedToolPath: '/split-print' | '/image-compress' | '/signature-maker';
+  relatedToolPath: '/split-print' | '/image-compress' | '/id-photo-crop' | '/signature-maker';
   relatedToolLabel: string;
   sections: GuideSection[];
 };

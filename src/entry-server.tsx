@@ -17,15 +17,15 @@ export function getSiteConfig() {
 }
 
 export function getSitemapEntries(): SitemapEntry[] {
-  const today = '2026-12-21';
+  const today = '2026-12-31';
   const staticEntries: SitemapEntry[] = [
     { path: '/', lastmod: today, changefreq: 'weekly', priority: '1.0' },
-    { path: '/split-print', lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { path: '/image-compress', lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { path: '/id-photo-crop', lastmod: '2026-12-23', changefreq: 'weekly', priority: '0.9' },
-    { path: '/signature-maker', lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { path: '/campfire', lastmod: '2026-12-23', changefreq: 'weekly', priority: '0.8' },
-    { path: '/fishing', lastmod: '2026-12-30', changefreq: 'weekly', priority: '0.8' },
+    { path: '/split-print', lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.9' },
+    { path: '/image-compress', lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.9' },
+    { path: '/id-photo-crop', lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { path: '/signature-maker', lastmod: '2026-12-21', changefreq: 'weekly', priority: '0.9' },
+    { path: '/campfire', lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { path: '/fishing', lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { path: '/guides', lastmod: today, changefreq: 'weekly', priority: '0.8' },
   ];
 

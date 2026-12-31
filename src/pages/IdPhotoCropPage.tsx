@@ -35,7 +35,10 @@ export default function IdPhotoCropPage({
             자른 사진의 용량이 제출 제한(예: 100KB 이하)을 넘나요?
           </h2>
           <p className="mt-1 text-xs text-blue-900/80 dark:text-blue-200/80">
-            로컬 이미지 압축·변환기에서 해상도를 유지한 채 화질과 포맷(JPG·WebP)만 조절해 용량을 더 줄일 수 있습니다.
+            로컬 이미지 압축·변환기에서 해상도를 유지한 채 화질과 포맷(JPG·WebP)만 조절해 용량을 더 줄일 수 있습니다.{' '}
+            <Link to="/guides/id-photo-size-dpi-crop-guide" className="font-bold underline hover:text-blue-950 dark:hover:text-white">
+              증명사진 규격·DPI 가이드 보기
+            </Link>
           </p>
         </div>
         <Link
@@ -83,6 +86,61 @@ export default function IdPhotoCropPage({
           </table>
         </div>
       </section>
+
+      <article className="space-y-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+        <section className="space-y-3">
+          <h2 className="text-2xl font-extrabold text-slate-950 dark:text-slate-50">
+            비율 왜곡 없는 증명사진 자르기 원리와 브라우저 로컬 처리
+          </h2>
+          <p className="text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
+            스마트폰 카메라로 찍은 사진(4:3 또는 16:9)을 별도의 비율 고정 없이 크기만 줄이면 얼굴이 옆으로 넓어지거나 길어져 보이고, 반대로 접수 사이트가 중앙을 임의로 자르면 정수리나 어깨가 잘릴 수 있습니다. 본 도구는 선택한 규격(반명함 3:4, 여권 7:9, 정사각형 1:1 또는 직접 입력 픽셀)의 종횡비를 유지한 채, 사용자가 직접 드래그·확대·90° 회전으로 얼굴 위치를 맞춘 뒤 HTML5 Canvas로 정확하게 잘라 저장합니다.
+          </p>
+          <p className="text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
+            정면 얼굴 사진은 민감한 개인정보에 해당합니다. 선택한 사진 파일은 외부 변환 서버로 업로드되지 않고 현재 사용 중인 브라우저 메모리 안에서만 자르기 및 PNG·JPG 저장이 이루어집니다.
+          </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-slate-950 dark:text-slate-50">
+            온라인 접수 반려를 줄이는 4단계 규격 맞춤 순서
+          </h2>
+          <ol className="list-decimal space-y-2.5 rounded-lg border border-slate-200 bg-slate-50 py-5 pl-9 pr-5 text-sm leading-7 text-slate-800 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
+            <li>
+              <strong>용도에 맞는 규격 선택:</strong> 입사지원서·이력서는 반명함판(3×4cm), 여권·운전면허·주민등록증은 3.5×4.5cm, 사내 메신저나 SNS는 1:1 정사각형을 선택합니다. 특정 사이트가 픽셀(예: 120×160px)을 지정하면 직접 입력 모드를 사용하세요.
+            </li>
+            <li>
+              <strong>출력 해상도(DPI) 결정:</strong> 인화·출력 목적이라면 300 DPI(354×472px / 413×531px), 웹 업로드 전용으로 가벼운 파일이 필요하다면 150 DPI를 선택할 수 있습니다.
+            </li>
+            <li>
+              <strong>얼굴 가이드선 정렬:</strong> 미리보기에 표시되는 머리끝·눈높이·턱선 기준선에 맞춰 사진을 드래그하고 확대/축소 슬라이더로 여백을 조절합니다. 정수리 위쪽 여백을 약간 남겨 두어야 자동 안면 인식 통과율이 높습니다.
+            </li>
+            <li>
+              <strong>저장 및 필요 시 용량 압축:</strong> 대부분 채용·공공기관 포털은 JPG 형식을 권장합니다. 저장한 파일이 사이트의 용량 제한(예: 100KB·300KB 이하)을 넘는다면{' '}
+              <Link to="/image-compress" className="font-semibold text-blue-700 underline dark:text-blue-400">
+                로컬 이미지 압축기
+              </Link>
+              에서 화질만 조절해 바로 제출 규격에 맞출 수 있습니다.
+            </li>
+          </ol>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-slate-950 dark:text-slate-50">
+            제출 전 체크리스트 (여권·자격증·입사지원서 공통)
+          </h2>
+          <ul className="list-disc space-y-2 rounded-lg bg-slate-50 py-4 pl-9 pr-5 text-sm leading-7 text-slate-700 dark:bg-slate-800/60 dark:text-slate-200">
+            <li>양쪽 귀와 눈썹이 머리카락이나 안경테에 가려지지 않았는지 확인하세요.</li>
+            <li>배경은 가급적 단색(흰색 또는 밝은 회색)이며, 얼굴 한쪽에 짙은 그림자가 지지 않아야 합니다.</li>
+            <li>
+              규격별 픽셀 계산과 흔한 반려 사유가 궁금하다면{' '}
+              <Link to="/guides/id-photo-size-dpi-crop-guide" className="font-semibold text-blue-700 underline dark:text-blue-400">
+                반명함·여권 증명사진 규격 및 DPI 계산 가이드
+              </Link>
+              를 함께 참고하세요.
+            </li>
+          </ul>
+        </section>
+      </article>
 
       <ToolFaqSection
         idPrefix="id-photo-crop"

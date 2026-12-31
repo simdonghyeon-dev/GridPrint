@@ -106,6 +106,12 @@ export function getRouteSeo(rawPath: string): RouteSeoData {
               {
                 '@type': 'ListItem',
                 position: 3,
+                name: '증명사진·이력서 사진 규격 자르기',
+                url: `${SITE_CONFIG.siteUrl}/id-photo-crop`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 4,
                 name: '투명 배경 전자서명·도장 PNG 생성기',
                 url: `${SITE_CONFIG.siteUrl}/signature-maker`,
               },
